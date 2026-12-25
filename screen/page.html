@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARCHĒ</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Barlow;font-weight:500;src:url(fonts/barlow-500.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600;src:url(fonts/barlow-600.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:700;src:url(fonts/barlow-700.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:700;src:url(fonts/barlow-ext-700.woff2) format("woff2");unicode-range:U+100-113,U+116-12B}
+@font-face{font-family:Condensed;font-weight:500;src:url(fonts/barlow-condensed-500.woff2) format("woff2")}
+@font-face{font-family:Condensed;font-weight:600;src:url(fonts/barlow-condensed-600.woff2) format("woff2")}
+@font-face{font-family:Condensed;font-weight:700;src:url(fonts/barlow-condensed-700.woff2) format("woff2")}
+.day{--bg:#DFE5E0;--ink:#10261F;--mut:#45594F;--pan:#F4F7F4;--foot:#CFD8D1;--chip:#CFD8D1;--case1:#AEBBB2;--case2:#EDF1EE;--lip:#0B201A;--dial:#12332A;--lume:#F4F0E4;--ring:#0C241D;--hub:#1A4437;--num:#F4F0E4;--warm:#F08A45;--cool:#A8D8F7;--warmline:#C85E17;--coolline:#2F7FB5;--steel:#93A298;--groove:#6E7F75;--track:#CBD5CE;--off:#3E6A5B;--push:#1F5345;--cap:#F08A45;--capside:#B4530A;--slide:#12332A;--card:#12332A;--cardink:#F4F0E4;--on:#10261F;--sel:#D5DFD8;--mark:#B4530A}
+.night{--bg:#06100D;--ink:#E8EFE6;--mut:#A9BDB1;--pan:#0B1B16;--foot:#0B1B16;--chip:#14271F;--case1:#1D3028;--case2:#2C443A;--lip:#030907;--dial:#091A15;--lume:#CFF3E4;--ring:#040B09;--hub:#0C231C;--num:#E9FFF6;--warm:#F58F4E;--cool:#A6E1F5;--warmline:#F58F4E;--coolline:#A6E1F5;--steel:#24372F;--groove:#101E19;--track:#17322A;--off:#1F4436;--push:#1B3A2F;--cap:#C9672C;--capside:#6B3413;--slide:#CFF3E4;--card:#14342A;--cardink:#F4F0E4;--on:#06100D;--sel:#17322A;--mark:#FFB27A}
+*{box-sizing:border-box}
+body{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0}
+button:focus-visible,input:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+#app{min-height:100vh;background:var(--bg);color:var(--ink);font:500 17px/1.35 Barlow,"Helvetica Neue",Arial,sans-serif;display:flex;flex-direction:column;gap:14px;padding:clamp(14px,2.3vh,22px) 40px clamp(14px,2.5vh,24px)}
+.f,#app{transition:background-color 1.6s ease,color 1.6s ease,fill 1.6s ease,stroke 1.6s ease}
+.c{font-family:Condensed,"Arial Narrow",sans-serif}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 28px}
+header>div{display:flex;flex-wrap:wrap;align-items:center}
+.brand{gap:6px 14px}.brand b{font-size:21px;font-weight:700;letter-spacing:.01em}
+h1{margin:0;font-size:21px;font-weight:500;color:var(--mut)}
+.chip{padding:5px 12px;border-radius:9px;background:var(--chip);font-size:15px;color:var(--mut);white-space:nowrap}
+.facts{gap:8px 26px;font-size:16px;color:var(--mut)}.facts span{display:flex;align-items:center;gap:8px}
+main{flex:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:28px 44px}
+#left{flex:999 1 560px;min-width:0;display:flex;justify-content:center}
+#box{container-type:inline-size;position:relative;width:100%;max-width:min(806px,max(480px,calc(107.5vh - 226px)))}
+#dial{display:block;width:100%;height:auto}
+.pusher{position:absolute;left:88.9%;transform:translate(-36px,-50%);display:flex;align-items:center;gap:4px;min-height:72px;padding:0 8px 0 0;border-radius:14px;background:none;font-size:21px;font-weight:600;white-space:nowrap}
+#up{top:21.5%}#down{top:78.5%}
+.pusher svg{transition:transform .1s ease}#up:hover svg{transform:translate(3px,-2px)}#down:hover svg{transform:translate(3px,2px)}#up:active svg{transform:translate(-8px,5px)}#down:active svg{transform:translate(-8px,-5px)}
+aside{flex:1 1 372px;max-width:460px;min-width:0;min-height:min(762px,calc(100vh - 190px));display:flex;flex-direction:column;gap:16px}
+#say{min-height:236px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
+#say h2{margin:0;font-size:46px;line-height:1.06;font-weight:600;letter-spacing:-.015em;text-wrap:balance}
+#say p{margin:0;font-size:20px;color:var(--mut);overflow-wrap:anywhere}
+.ask{padding:20px;border-radius:22px;background:var(--card);color:var(--cardink);display:flex;flex-direction:column;gap:14px}
+.ask label{font-size:27px;line-height:1.15;font-weight:600;text-wrap:balance;overflow-wrap:anywhere}
+.ask div{display:flex;gap:10px}.ask small{margin-top:-4px;font-size:15px;opacity:.78}
+.ask input{flex:1;min-width:0;height:50px;padding:0 16px;border:0;border-radius:12px;background:#F4F0E4;color:#10261F;font-size:18px}
+.ask input::placeholder{color:#4A5B52;opacity:1}
+.ask button{min-height:50px;padding:0 20px;border-radius:12px;background:#F08A45;color:#10261F;font-size:18px;font-weight:700}
+.let{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 10px 10px 20px;border-radius:18px;background:var(--pan);font-size:18px;font-weight:600}
+.let small{display:block;font-size:15px;font-weight:500;color:var(--mut)}
+.let button{min-height:46px;padding:0 18px;border-radius:12px;background:#12332A;color:#F4F0E4;font-size:17px;font-weight:600;white-space:nowrap}
+.night .let button{background:#CFF3E4;color:#06100D}
+#panel{border-radius:22px;background:var(--pan);padding:8px;display:flex;flex-direction:column;gap:2px}
+.tabs{display:flex;gap:4px;padding:0 0 6px}
+.tabs button{flex:1;min-height:38px;border-radius:14px;background:none;font-size:16px;font-weight:600;color:var(--mut)}
+.tabs button[aria-pressed=true]{background:var(--sel);color:var(--ink)}
+#list{display:flex;flex-direction:column;gap:2px;max-height:470px;overflow-y:auto}
+.row{display:grid;grid-template-columns:38px 34px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;min-height:clamp(42px,5vh,50px);padding:2px 14px 2px 10px;border-radius:15px;background:none;text-align:left}
+.row:hover,.row[aria-pressed=true]{background:var(--sel)}
+.row b{font-size:23px;font-weight:700}.row span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row i{font-style:normal;font-size:15px;color:var(--mut);white-space:nowrap}
+.acc{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center;gap:18px;padding:10px 14px 10px 8px}
+.acc b{display:block;font-size:20px;font-weight:600}.acc span{color:var(--mut)}
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:10px 12px 10px 24px;border-radius:20px;background:var(--foot)}
+#clock{font-size:24px;font-weight:600;min-width:58px}
+#news{flex:1 1 380px;min-width:0;font-size:19px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#span{font-size:15px;color:var(--mut)}
+#slide{flex:0 1 300px;min-width:160px;height:44px;margin:0;accent-color:var(--slide)}
+.key{min-width:62px;min-height:44px;border-radius:12px;background:var(--pan);font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.night .key{background:var(--track)}
+@keyframes ripple{from{transform:scale(1);opacity:.65}to{transform:scale(2.7);opacity:0}}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes rise{from{transform:translateY(12px);opacity:.15}to{transform:none;opacity:1}}
+.ripple{transform-box:fill-box;transform-origin:center;animation:ripple 2s ease-out infinite}
+.turn{transform-box:fill-box;transform-origin:center;animation:turn 1.8s linear infinite}
+.rise{animation:rise .45s cubic-bezier(.2,.8,.2,1)}
+.arc{transition:opacity .25s ease;cursor:pointer}
+@container (max-width:540px){.pusher{flex-direction:column;gap:0;padding:0;font-size:15px;transform:translate(-50%,-32%)}#up{flex-direction:column-reverse;transform:translate(-50%,-68%)}.pusher svg{width:46px;height:46px}}
+@media (max-width:1060px){aside{min-height:0}#say{min-height:0}}
+@media (max-width:640px){#app{padding-left:16px;padding-right:16px}#say h2{font-size:34px}#news{white-space:normal}}
+@media (prefers-reduced-motion:reduce){.ripple,.turn,.rise{animation:none}.f,#app{transition:none}}
+</style>
+</head>
+<body>
+<div id="app" class="day">
+<header>
+<div class="brand">
+<svg aria-hidden="true" width="36" height="40" viewBox="0 0 36 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M14 3h8M18 3v5"/><circle cx="18" cy="23" r="14"/><path d="M18 23l6-7" stroke="var(--mark)"/></svg>
+<b>ARCHĒ</b><h1 class="f" id="name"></h1><span class="f chip" id="chip" hidden>Example</span>
+</div>
+<div class="f facts" id="facts"></div>
+</header>
+<main>
+<section id="left" aria-label="The dial"><div id="box">
+<svg id="dial" viewBox="0 0 860 800" role="img">
+<defs>
+<pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="9" fill="var(--lume)" fill-opacity=".34"/></pattern>
+<filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect class="f" x="786" y="372" width="34" height="56" rx="7" fill="var(--steel)"/>
+<path class="f" d="M797 382h22M797 391h22M797 400h22M797 409h22M797 418h22" stroke="var(--groove)" stroke-width="2.5"/>
+<circle class="f" cx="400" cy="400" r="396" fill="var(--case1)"/><circle class="f" cx="400" cy="400" r="391" fill="var(--case2)"/>
+<circle class="f" cx="400" cy="400" r="383" fill="var(--lip)"/><circle class="f" cx="400" cy="400" r="376" fill="var(--dial)"/>
+<path id="rays" stroke="var(--lume)" stroke-opacity=".07"/>
+<path class="f" id="minor" stroke="var(--lume)" stroke-opacity=".45" stroke-width="1.5"/>
+<g id="marks" class="c" fill="var(--lume)" font-weight="600" text-anchor="middle"><path class="f" id="major" stroke="var(--lume)" stroke-width="3.5"/><g id="nums"></g></g>
+<g id="grooves" fill="none"></g>
+<g id="names" class="c" fill="var(--lume)" fill-opacity=".72" font-size="17" font-weight="600" letter-spacing="1.5" text-anchor="middle"></g>
+<g id="stops" fill="url(#hatch)"></g>
+<g id="dots" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 13"></g>
+<g id="arcs" fill="none"></g>
+<g id="ids" class="c" fill="var(--on)" font-weight="700" text-anchor="middle" pointer-events="none"></g>
+<g id="resets"></g>
+<g id="pops" fill="none"></g>
+<g id="questions"></g>
+<g id="hand"><path class="f" d="M0 -152V-280" stroke="var(--num)" stroke-width="4" stroke-linecap="round"/><path class="f" d="M-9.500 -276L0 -305L9.500 -276Z" fill="var(--num)"/></g>
+<circle class="f" cx="400" cy="400" r="150" fill="var(--ring)"/><circle class="f" cx="400" cy="400" r="142" fill="var(--hub)"/>
+<g class="f c" fill="var(--num)" text-anchor="middle">
+<text id="word" x="400" y="345" font-size="27" font-weight="600"></text>
+<g id="time"><text id="hh" x="391" y="430" font-size="96" font-weight="500" text-anchor="end"></text><text x="400" y="423" font-size="84" font-weight="500">:</text><text id="mm" x="409" y="430" font-size="96" font-weight="500" text-anchor="start"></text></g>
+<text id="big" x="400" y="430" font-size="96" font-weight="600"></text>
+<text id="under" x="400" y="500" font-size="24" font-weight="500"></text>
+</g>
+<g id="pips"></g>
+</svg>
+<button type="button" class="pusher" id="up"><svg aria-hidden="true" width="72" height="72" viewBox="-36 -36 72 72"><g transform="rotate(58)"><rect class="f" x="-10" y="6" width="20" height="28" fill="var(--steel)"/><rect class="f" x="-29" y="-18" width="58" height="30" rx="8" fill="var(--capside)"/><rect class="f" x="-29" y="-20" width="58" height="26" rx="8" fill="var(--cap)"/></g></svg><span id="upword">Replay</span></button>
+<button type="button" class="pusher" id="down"><svg aria-hidden="true" width="72" height="72" viewBox="-36 -36 72 72"><g transform="rotate(122)"><rect class="f" x="-10" y="6" width="20" height="28" fill="var(--steel)"/><rect class="f" x="-29" y="-20" width="58" height="30" rx="8" fill="var(--lip)"/><rect class="f" x="-29" y="-18" width="58" height="26" rx="8" fill="var(--push)"/></g></svg><span>Light</span></button>
+</div></section>
+<aside>
+<section id="say" aria-live="polite"></section>
+<section class="f" id="panel" aria-label="Tasks and accounts"><div class="tabs"><button type="button" id="tabT">Tasks</button><button type="button" id="tabA">Accounts</button></div><div id="list"></div></section>
+</aside>
+</main>
+<footer class="f">
+<span class="c" id="clock"></span><span id="news"></span>
+<label class="f" id="span" for="slide"></label><input id="slide" type="range" min="0" max="1000" step="1" value="1000" aria-label="A moment of the run">
+<button type="button" class="f key" id="play" aria-label="Play or pause"></button><button type="button" class="f key" id="fast" aria-label="Speed of the replay"></button>
+</footer>
+</div>
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id), TAU = 2 * Math.PI, HOUR = 3600;
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const two = (n) => String(Math.floor(n)).padStart(2, '0');
+const set = (e, k, v) => { if (e['_' + k] !== v) { e['_' + k] = v; if (k === 'text') e.textContent = v; else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v); } };
+let clock = () => performance.now() / 1000;                 // the page's own clock; a film steps it by hand
+let S = null, got = 0, D = null;                            // the run's state, when it came, and the dial's measures
+const V = {t: null, play: false, speed: 60, pick: null, over: null, tab: null, light: null, typed: {}};
+
+// ---------------------------------------------------------------- the moment that is shown
+const end = () => S.works ? S.now + clock() - got : S.ended || S.last;
+const shown = () => V.t === null ? end() : Math.min(V.t, end());
+const local = (t) => (t + S.offset) % 86400;
+const hhmm = (t) => two(local(t) / HOUR) + ':' + two(local(t) % HOUR / 60);
+const long = (s) => s >= HOUR ? Math.floor(s / HOUR) + ' h ' + two(s % HOUR / 60) : D.wall && s >= 60 ? Math.floor(s / 60) + ' min' : Math.floor(s / 60) + ':' + two(s % 60);
+const within = (x, now) => now >= x.a && (x.b === null || now < x.b);
+
+function stateOf(t, now) {
+  if (now < t.joined) return 'none';
+  if (t.done !== null && now >= t.done) return 'done';
+  if (t.sessions.some((s) => within(s, now))) return 'work';
+  const q = t.asides.find((x) => within(x, now));
+  if (q) return q.asks ? 'ask' : 'aside';
+  if (t.yes.some((x) => within(x, now))) return 'yes';
+  return t.sessions.some((s) => s.a <= now) && laneHeld(lastLane(t, now), now) ? 'rest' : 'wait';
+}
+const lastLane = (t, now) => { const s = t.sessions.filter((x) => x.a <= now).pop(); return s ? s.lane : null; };
+const laneHeld = (lane, now) => S.holds.find((h) => h.lane === lane && within(h, now));
+const worked = (t, now) => t.sessions.reduce((n, s) => n + (s.a < now ? Math.min(now, s.b === null ? now : s.b) - s.a : 0), 0);
+const isNight = (now) => local(now) >= 20 * HOUR || local(now) < 6.5 * HOUR;
+
+// ---------------------------------------------------------------- the dial's measures
+const pt = (r, turn) => (400 + r * Math.sin(turn * TAU)).toFixed(1) + ' ' + (400 - r * Math.cos(turn * TAU)).toFixed(1);
+const arc = (r, a, b) => b - a < .0006 ? '' : 'M' + pt(r, a) + 'A' + r + ' ' + r + ' 0 ' + (b - a > .5 ? 1 : 0) + ' 1 ' + pt(r, Math.min(b, a + .998));
+const ticks = (n, skip, r0, r1) => { let d = ''; for (let i = 0; i < n; i++) if (!skip || i % skip) d += 'M' + pt(r0, i / n) + 'L' + pt(r1, i / n); return d; };
+
+function measure() {  // the scale (15 minutes, one hour, or a clock of 12 hours) and the rings (one for each place)
+  const all = (S.works && V.t === null ? end() : Math.max(end(), S.last)) - S.t0;
+  const full = all <= 900 ? 900 : all <= HOUR ? HOUR : 12 * HOUR, wall = full > HOUR;
+  const start = wall ? local(S.t0) / full : 0, rings = [];
+  const n = S.lanes.reduce((k, l) => k + l.places, 0);
+  let gaps = 0;
+  S.lanes.forEach((l, i) => { gaps += 5 * (l.places - 1) + (i ? (l.agent === S.lanes[i - 1].agent ? 5 : 15) : 0); });
+  const w = Math.min(34, (133 - gaps) / n);
+  let r = 301.5 - (133 - gaps - w * n) / 2 - w / 2;
+  S.lanes.forEach((l, i) => {
+    if (i) r -= l.agent === S.lanes[i - 1].agent ? 5 : 15;
+    for (let p = 0; p < l.places; p++) { rings.push({lane: l, p, r: +r.toFixed(1), w}); r -= w + (p < l.places - 1 ? 5 : 0); }
+  });
+  D = {full, wall, start, rings, w, key: [full, wall, start.toFixed(4), S.lanes.map((l) => l.id + l.places)].join()};
+  places();
+}
+const turnOf = (t) => D.start + (t - S.t0) / D.full;       // where a moment stands, in turns from the top
+
+function places() {  // each session gets a place of its account: its task's last one if that is free, else the first free one
+  const arcs = [];
+  for (const t of S.tasks) t.sessions.forEach((s, i) => arcs.push(Object.assign(s, {t, i, place: 0})));
+  arcs.sort((x, y) => x.a - y.a);
+  const last = {}, mine = {};
+  for (const s of arcs) {
+    const n = (S.lanes.find((l) => l.id === s.lane) || {places: 1}).places, busy = (p) => { const x = last[s.lane + p]; return x && (x.b === null || x.b > s.a + 1); };
+    const kept = mine[s.t.id + s.lane];
+    s.place = kept !== undefined && !busy(kept) ? kept : [...Array(n).keys()].find((p) => !busy(p)) || 0;
+    if (last[s.lane + s.place]) last[s.lane + s.place].next = s.a;
+    s.next = Infinity;
+    last[s.lane + s.place] = s;
+    mine[s.t.id + s.lane] = s.place;
+  }
+  D.arcs = arcs;
+}
+const ringOf = (s) => D.rings.find((x) => x.lane.id === s.lane && x.p === s.place) || D.rings[0];
+
+function face() {  // what stands still: ticks, numbers, grooves and names
+  const big = D.wall ? 38 : 25, step = D.wall ? 12 : D.full === HOUR ? 12 : 15;
+  $('rays').setAttribute('d', D.wall ? '' : ticks(360, 0, 304, 350));
+  $('minor').setAttribute('d', D.wall ? ticks(60, 5, 370, 361) : D.full === HOUR ? ticks(60, 5, 370, 361) : ticks(90, 6, 370, 361));
+  $('major').setAttribute('d', ticks(step, 0, 371, D.wall ? 355 : 353));
+  let html = '';
+  for (let i = 1; i <= step; i++) {
+    const [x, y] = pt(D.wall ? 328 : 324, i / step).split(' ');
+    html += '<text x="' + x + '" y="' + (+y + big * .345).toFixed(1) + '" font-size="' + big + '">' + (D.full === HOUR ? i * 5 : i) + '</text>';
+  }
+  $('nums').innerHTML = html;
+  $('grooves').innerHTML = D.rings.map((g) => '<circle cx="400" cy="400" r="' + g.r + '" stroke="var(--ring)" stroke-width="' + g.w + '" class="f"/><circle cx="400" cy="400" r="' + (g.r + g.w / 2).toFixed(1) + '" stroke="var(--lume)" stroke-opacity=".12"/><circle cx="400" cy="400" r="' + (g.r - g.w / 2).toFixed(1) + '" stroke="var(--lume)" stroke-opacity=".12"/>').join('');
+  const at = ((D.start - .045) % 1 + 1) % 1, low = at > .25 && at < .75;  // just before the start: the last part of a turn
+  $('names').innerHTML = D.rings.filter((g) => g.p === 0).map((g, i) => {
+    const r = g.r + (low ? 6 : -6), d = low ? 'M' + pt(r, at + .07) + 'A' + r + ' ' + r + ' 0 0 0 ' + pt(r, at - .07) : 'M' + pt(r, at - .07) + 'A' + r + ' ' + r + ' 0 0 1 ' + pt(r, at + .07);
+    return '<path id="way' + i + '" d="' + d + '" fill="none"/><text><textPath href="#way' + i + '" startOffset="50%">' + esc(g.lane.name) + '</textPath></text>';
+  }).join('');
+  for (const id of ['arcs', 'ids', 'dots', 'stops', 'resets', 'pops', 'questions', 'pips']) { $(id).innerHTML = ''; $(id).kids = {}; }
+}
+function kid(group, key, make) {  // one drawn thing of a group, made when it is needed and kept
+  const g = $(group);
+  if (!g.kids[key]) {
+    const box = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    box.innerHTML = make;
+    g.kids[key] = box.firstElementChild;
+    g.appendChild(g.kids[key]);
+  }
+  return g.kids[key];
+}
+const color = (agent) => agent === 'codex' ? 'var(--cool)' : 'var(--warm)';
+const line = (agent) => agent === 'codex' ? 'var(--coolline)' : 'var(--warmline)';
+
+// ---------------------------------------------------------------- one picture
+function draw() {
+  if (!S || !S.ready) return;
+  const now = S.started ? shown() : S.t0, dark = V.light === null ? isNight(now) : !V.light, on = V.over || V.pick;
+  const back = now - D.full * .985;                         // older than almost one turn: the hand has wiped it away
+  const st = {}, tasks = S.tasks.filter((t) => !t.own);
+  for (const t of S.tasks) st[t.id] = stateOf(t, now);
+  const here = tasks.filter((t) => st[t.id] !== 'none'), done = here.filter((t) => st[t.id] === 'done').length;
+  const over = !S.works && now >= end() && !!S.ended, still = !over && (S.pauses.some((p) => now >= p[0] && now < p[1]) || (!S.works && V.t === null && !S.ended));
+  set($('app'), 'class', dark ? 'night' : 'day');
+  set($('arcs'), 'filter', dark ? 'url(#glow)' : 'none');
+  for (const id of ['marks', 'hand', 'resets']) set($(id), 'filter', dark ? 'url(#soft)' : 'none');
+
+  // the arcs, each with its name
+  for (const s of D.arcs) {
+    const key = s.t.id + '/' + s.i, g = ringOf(s), a = Math.max(s.a, back), b = Math.min(now, s.b === null ? now : s.b - 2.5 / (TAU * g.r) * D.full), len = b > a ? (b - a) / D.full * TAU * g.r : 0;
+    const e = kid('arcs', key, '<path class="arc f"/>'), x = kid('ids', key, '<text class="arc"/>');
+    if (!e.tied) { e.tied = true; e.onmouseenter = () => { V.over = s.t.own ? null : s.t.id; }; e.onmouseleave = () => { V.over = null; }; e.onclick = () => pick(s.t); }
+    const dim = on && on !== s.t.id ? '.18' : '1';
+    set(e, 'd', len ? arc(g.r, turnOf(a), turnOf(b)) : ''); set(e, 'stroke', color(s.t.agent)); set(e, 'stroke-width', g.w); set(e, 'opacity', dim);
+    const name = s.t.own || s.t.id, size = Math.min(19, g.w * .72), need = name.length * size * .46 + 8;
+    const show = len >= need, turn = turnOf(a) + Math.min(need / 2 + 3, len / 2) / (TAU * g.r), deg = ((turn * 360) % 360 + 360) % 360, flip = deg > 90 && deg < 270;
+    set(x, 'text', name); set(x, 'font-size', size); set(x, 'y', (size * .32).toFixed(1)); set(x, 'opacity', show ? dim : '0');
+    set(x, 'transform', 'translate(' + pt(g.r, turn) + ') rotate(' + (flip ? deg - 180 : deg).toFixed(1) + ')');
+  }
+  // what waits in its place: dots, the time when an account goes on, and the questions
+  for (const t of tasks) {
+    const s = t.sessions.filter((x) => x.a <= now).pop(), w = st[t.id], e = kid('dots', t.id, '<path/>');
+    const wait = s && s.b !== null && now >= s.b && (w === 'ask' || w === 'rest' || w === 'aside');
+    const g = s ? ringOf(s) : D.rings[0], a = s ? Math.max(s.b, back) : 0, free = s ? Math.min(now, s.next) : 0, gap = 9 / (TAU * g.r) * D.full;
+    set(e, 'd', wait && free - a > 3 * gap ? arc(g.r, turnOf(a + 1.4 * gap), turnOf(free - gap)) : '');
+    set(e, 'stroke', w === 'rest' ? (dark ? (t.agent === 'codex' ? '#D3ECFB' : '#FFB27A') : t.agent === 'codex' ? '#D3ECFB' : '#FFB27A') : 'var(--lume)');
+    const q = kid('questions', t.id, '<g><circle class="ripple" r="11" fill="var(--num)"/><circle r="13" fill="var(--num)"/><text class="c" y="7" fill="var(--on)" font-size="21" font-weight="700" text-anchor="middle">?</text></g>');
+    set(q, 'opacity', wait && w === 'ask' && free >= now ? 1 : 0); set(q, 'transform', 'translate(' + pt(g.r, turnOf(Math.max(now - 2.2 * gap, a + 1.5 * gap))) + ')');
+    const age = t.done === null ? -1 : ((V.t === null ? now : V.t) - t.done) / (V.play ? V.speed : 1), p = kid('pops', t.id, '<circle stroke-width="6"/>');
+    const lastS = t.sessions[t.sessions.length - 1];
+    if (lastS) { const r = ringOf(lastS), k = Math.min(1, Math.max(0, age / 1.1)); set(p, 'opacity', age >= 0 && age < 1.1 ? (1 - k).toFixed(3) : 0); set(p, 'r', (9 + 34 * (1 - (1 - k) * (1 - k))).toFixed(1)); set(p, 'stroke', t.agent === 'codex' ? '#D3ECFB' : '#FFB27A'); set(p, 'cx', pt(r.r, turnOf(lastS.b || now)).split(' ')[0]); set(p, 'cy', pt(r.r, turnOf(lastS.b || now)).split(' ')[1]); }
+  }
+  S.holds.forEach((h, i) => {
+    const mine = D.rings.filter((g) => g.lane.id === h.lane), e = kid('resets', i, '<g><path stroke="#FFB27A" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round"/><circle r="9" fill="#FFB27A"/><circle class="ripple" r="9" fill="#FFB27A"/></g>');
+    const r0 = mine[0].r + mine[0].w / 2, r1 = mine[mine.length - 1].r - mine[0].w / 2;
+    set(e, 'opacity', h.limit && h.until && within(h, now) && now < h.until ? 1 : 0); set(e, 'transform', 'translate(400 400) rotate(' + (h.until ? turnOf(h.until) * 360 : 0).toFixed(2) + ')');
+    set(e.children[0], 'd', 'M0 ' + -r0 + 'V' + -r1); set(e.children[1], 'cy', -(r0 + r1) / 2); set(e.children[2], 'cy', -(r0 + r1) / 2);
+  });
+  S.pauses.forEach((p, i) => {
+    const a = turnOf(p[0]), b = turnOf(Math.min(p[1], Math.max(now, p[0]))), seen = now > p[0] && p[1] > back;
+    set(kid('stops', i, '<path/>'), 'd', seen ? 'M' + pt(304, a) + 'A304 304 0 0 1 ' + pt(304, b) + 'L' + pt(166, b) + 'A166 166 0 0 0 ' + pt(166, a) + 'Z' : '');
+  });
+  set($('hand'), 'transform', 'translate(400 400) rotate(' + (turnOf(now) * 360).toFixed(2) + ')');
+
+  // the middle
+  const x = on && S.tasks.find((t) => t.id === on), all = Math.max(0, now - S.t0);
+  set($('time'), 'opacity', x ? 0 : 1); set($('big'), 'text', x ? x.id : '');
+  set($('word'), 'text', x ? x.who : over ? 'Finished' : still ? 'Stopped' : S.started ? 'Running' : 'Ready');
+  set($('hh'), 'text', D.wall ? two(local(now) / HOUR) : two(all / 60)); set($('mm'), 'text', D.wall ? two(local(now) % HOUR / 60) : two(all % 60));
+  const count = x ? x.sessions.filter((s) => s.a <= now).length : 0;
+  set($('under'), 'text', x ? (count ? long(worked(x, now)) + (count > 1 ? ', ' + count + ' sessions' : ' of work') : 'not started') : done + ' of ' + here.length + ' done');
+  const rank = ['done', 'work', 'ask', 'aside', 'yes', 'rest', 'wait'], many = here.length > 14, seen = here.map((t) => st[t.id]).sort((p, q) => rank.indexOf(p) - rank.indexOf(q));
+  const cells = many ? 2 : seen.length, wide = many ? 0 : (161 - 5 * cells) / cells;
+  for (let i = 0; i < Math.max(cells, Object.keys($('pips').kids).length); i++) {
+    const e = kid('pips', i, '<rect class="f" y="455" height="8" rx="4"/>'), k = many ? (i ? 0 : done / here.length) : 0;
+    set(e, 'x', many ? 322 : (322 + i * (wide + 5)).toFixed(1)); set(e, 'width', i >= cells || x ? 0 : many ? (i ? 0 : Math.max(8, 156 * k)) : wide.toFixed(1));
+    set(e, 'fill', many || seen[i] === 'done' ? 'var(--num)' : seen[i] === 'work' ? 'var(--warm)' : 'var(--off)');
+  }
+
+  words(now, st, here, done, over, still, dark);
+}
+
+// ---------------------------------------------------------------- the words beside the dial
+const quote = (s) => "'" + s.replace(/'/g, "'\\''") + "'";
+function copy(text, button) {
+  const say = (w) => { const old = button.dataset.say || button.textContent; button.dataset.say = old; button.textContent = w; setTimeout(() => { button.textContent = old; }, 2200); };
+  navigator.clipboard.writeText(text).then(() => say('Copied'), () => { prompt('Copy this line, and paste it in the Terminal:', text); });
+}
+function pick(t) { if (t && !t.own) V.pick = V.pick === t.id ? null : t.id; }
+function rise(e, key, html) {  // new words rise into their place; the same words stay
+  if (e.key === key) return false;
+  e.key = key; e.innerHTML = html;
+  for (const x of e.children) x.classList.add('rise');
+  return true;
+}
+const COUNT = 'None One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve'.split(' ');
+
+function words(now, st, here, done, over, still, dark) {
+  const asks = here.filter((t) => st[t.id] === 'ask' || st[t.id] === 'aside'), yes = here.filter((t) => st[t.id] === 'yes');
+  const owner = S.holds.filter((h) => within(h, now) && !h.until && !h.limit), rest = S.holds.find((h) => h.limit && within(h, now));
+  const x = V.pick && S.tasks.find((t) => t.id === V.pick);
+  if (x) {
+    const n = x.sessions.filter((s) => s.a <= now).length, ok = st[x.id] === 'done';
+    if (rise($('say'), 'x' + x.id + ok + n, '<h2>' + esc(x.title || x.id) + '</h2><p>' + esc([x.who, x.step, x.web ? 'reads the web' : '', x.reads.length ? 'reads ' + x.reads.join(', ') : ''].filter(Boolean).join(' · ')) + '</p><p>' + (ok ? 'Made: ' + esc(x.makes.join(', ')) + '<br>' + esc(S.folder + '/' + x.id + '/out') : 'Makes: ' + esc(x.makes.join(', '))) + '</p>')) return;
+  } else if (S.started && !over && asks.length + yes.length + owner.length) {
+    const stands = still && V.t === null;
+    const html = asks.slice(0, 2).map((t) => { const q = t.asides.find((y) => within(y, now)); return '<div class="ask"><label for="a' + t.id + '">' + esc(q.words.charAt(0).toUpperCase() + q.words.slice(1)) + '</label><div><input id="a' + t.id + '" placeholder="Answer ' + t.id + '" autocomplete="off"><button type="button" data-again="' + t.id + '">Copy</button></div><small>Copies the command. Paste it in the Terminal.</small></div>'; }).join('') +
+      yes.slice(0, 2).map((t) => '<div class="let"><span>' + t.id + ' wants to join<small>' + esc((t.yes.find((y) => within(y, now)) || {words: ''}).words.replace('web: yes', 'It asks for the web.')) + '</small></span><button type="button" data-copy="arche-run yes ' + t.id + '">Copy your yes</button></div>').join('') +
+      owner.slice(0, 1).map((h) => '<div class="let"><span>' + esc(lane(h.lane)) + ' waits for you<small>' + esc(h.words) + '</small></span>' + (h.words.includes('arche-run yes') ? '<button type="button" data-copy="arche-run yes ' + esc(h.lane) + '">Copy your yes</button>' : '') + '</div>').join('') +
+      (stands ? '<div class="let"><span>The run stands still<small>It goes on with: arche-run ' + esc(S.name) + '</small></span><button type="button" data-copy="arche-run ' + esc(S.name) + '">Copy</button></div>' : '');
+    const keep = document.activeElement && document.activeElement.id && $('say').contains(document.activeElement) ? document.activeElement.id : '';
+    if (rise($('say'), 'q' + asks.map((t) => t.id) + '|' + yes.map((t) => t.id) + '|' + owner.map((h) => h.lane) + stands, html)) {
+      for (const b of $('say').querySelectorAll('[data-copy]')) b.onclick = () => copy(b.dataset.copy, b);
+      for (const b of $('say').querySelectorAll('[data-again]')) {
+        const i = $('a' + b.dataset.again);
+        i.value = V.typed[i.id] || ''; i.oninput = () => { V.typed[i.id] = i.value; };
+        b.onclick = () => copy('arche-run again ' + b.dataset.again + ' ' + quote(i.value), b);
+      }
+      if (keep && $(keep)) $(keep).focus();
+    }
+  } else {
+    const n = here.length, whole = done === n, morning = local(now) > 4.5 * HOUR && local(now) < 11 * HOUR && S.t0 < now - 4 * HOUR;
+    const say = over ? [morning ? 'Good morning.' : whole ? (COUNT[n] ? 'All ' + COUNT[n].toLowerCase() : 'All ' + n) + ' are done.' : 'The run is at its end.', (morning && whole ? (COUNT[n] ? 'All ' + COUNT[n].toLowerCase() : 'All ' + n) + ' are done. ' : '') + (whole ? '' : done + ' of ' + n + ' are done. ') + 'The results: ' + S.folder] :
+      still ? ['The run stands still.', 'It goes on with: arche-run ' + S.name] :
+      !S.started ? ['Ready to go.', 'Type yes in the Terminal.'] :
+      rest ? [lane(rest.lane) + ' rests until ' + (rest.until ? hhmm(rest.until) : 'its reset') + '.', 'It goes on by itself. Nothing needs you.'] :
+      S.holds.some((h) => h.limit && h.b !== null && now >= h.b && now < h.b + 45 * 60) ? [lane(S.holds.filter((h) => h.limit && h.b !== null && now >= h.b).pop().lane) + ' is back at work.', 'Nothing was lost. Nothing needs you.'] :
+      dark ? ['They work, you rest.', 'Nothing needs you.'] : ['They are at work.', 'Nothing needs you.'];
+    rise($('say'), say[0], '<h2>' + esc(say[0]) + '</h2><p>' + esc(say[1]) + '</p>');
+  }
+
+  // the list: tasks or accounts
+  const tab = V.tab || (rest && !over ? 'A' : 'T');
+  set($('tabT'), 'aria-pressed', tab === 'T'); set($('tabA'), 'aria-pressed', tab === 'A');
+  if (tab === 'T') {
+    const key = 'T' + here.map((t) => t.id);
+    if ($('list').key !== key) {
+      $('list').key = key;
+      $('list').innerHTML = here.map((t) => '<button type="button" class="row" data-id="' + t.id + '"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none"></svg><b class="c">' + t.id + '</b><span>' + esc(t.title) + '</span><i></i></button>').join('');
+      for (const b of $('list').children) { const t = S.tasks.find((y) => y.id === b.dataset.id); b.onclick = () => pick(t); b.onmouseenter = b.onfocus = () => { V.over = t.id; }; b.onmouseleave = b.onblur = () => { V.over = null; }; }
+    }
+    here.forEach((t, i) => { const b = $('list').children[i], w = st[t.id]; set(b, 'aria-pressed', V.pick === t.id); set(b.children[0], 'html', SIGN[w](line(t.agent))); set(b.children[3], 'text', short(t, w, now, st, still)); });
+  } else {
+    const rows = S.lanes.map((l) => {
+      const busy = S.tasks.filter((t) => t.sessions.some((s) => s.lane === l.id && within(s, now))), h = S.holds.find((y) => y.lane === l.id && within(y, now));
+      const f = h && h.until ? Math.min(.999, Math.max(.02, (now - h.a) / (h.until - h.a))) * TAU : 0, c = line(l.agent), left = h && h.until ? h.until - now : 0, tag = busy.length > 1 ? busy.length : busy.length ? (busy[0].own ? '…' : busy[0].id) : '';
+      const sign = h && !busy.length ? '<path d="M42 10A32 32 0 ' + (f > Math.PI ? 1 : 0) + ' 1 ' + (42 + 32 * Math.sin(f)).toFixed(1) + ' ' + (42 - 32 * Math.cos(f)).toFixed(1) + '" stroke="' + c + '" stroke-width="7" stroke-linecap="round"/><path d="M49.500 32.500a11 11 0 1 0 3 14.500 9 9 0 0 1-3-14.500z" fill="' + c + '"/>' :
+        busy.length ? '<g class="turn"><circle cx="42" cy="42" r="32"/><path d="M42 10a32 32 0 0 1 32 32" stroke="' + c + '" stroke-width="7" stroke-linecap="round"/></g><text class="c" x="42" y="50" fill="var(--ink)" font-size="24" font-weight="700" text-anchor="middle">' + tag + '</text>' :
+        over ? '<circle cx="42" cy="42" r="32" stroke="' + c + '" stroke-width="7"/><path d="M30 43l8.500 8.500L55 33" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' : '<circle cx="42" cy="42" r="5" fill="#5D7A6C"/>';
+      const say = h && !busy.length ? (h.until ? (left > 0 ? 'rests, ' + (left > HOUR ? Math.floor(left / HOUR) + ' h ' + Math.floor(left % HOUR / 60) + ' min' : Math.ceil(left / 60) + ' min') + ' left' : 'tries again') : 'waits for you') : busy.length > 1 ? busy.map((t) => t.own || t.id).join(' and ') : busy.length ? busy[0].title || (busy[0].own === 'Check' ? 'reads the new cards' : 'picks the models') : over ? 'finished' : 'free';
+      return ['<svg aria-hidden="true" width="84" height="84" viewBox="0 0 84 84" fill="none"><circle class="f" cx="42" cy="42" r="32" stroke="var(--track)" stroke-width="7"/>' + sign + '</svg>', l.name, say];
+    });
+    if ($('list').key !== 'A') { $('list').key = 'A'; $('list').innerHTML = rows.map(() => '<div class="acc"><div></div><div><b></b><span></span></div></div>').join(''); }
+    rows.forEach((r, i) => { const e = $('list').children[i]; set(e.children[0], 'html', r[0]); set(e.children[1].children[0], 'text', r[1]); set(e.children[1].children[1], 'text', r[2]); });
+  }
+
+  // the line below
+  let news = ['', '']; for (const y of S.news) if (y[0] <= now) news = y;
+  set($('clock'), 'text', hhmm(now));
+  rise($('news'), news[0] + news[1], '<span style="display:inline-block">' + esc(news[1]) + '</span>');
+  set($('span'), 'text', S.works && V.t === null ? 'Live' : 'From ' + hhmm(S.t0) + ' to ' + hhmm(end()));
+  if (document.activeElement !== $('slide') || V.play || V.t === null) $('slide').value = Math.round(1000 * (now - S.t0) / Math.max(1, end() - S.t0));
+  set($('upword'), 'text', V.t === null || now >= end() ? 'Replay' : V.play ? 'Pause' : 'Go on');
+  set($('play'), 'html', V.play ? '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1.500"/><rect x="14" y="4" width="5" height="16" rx="1.500"/></svg>' : '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>');
+  set($('fast'), 'text', S.works && V.t !== null ? 'Live' : V.speed + '×');
+  document.title = (asks.length + yes.length + owner.length && !over ? '? ' : '') + done + ' of ' + here.length + ' · ' + S.name;
+}
+const lane = (id) => (S.lanes.find((l) => l.id === id) || {name: id}).name;
+function short(t, w, now, st, still) {
+  if (w === 'done' || w === 'work') return long(worked(t, now));
+  if (w === 'ask') return 'asks you';
+  if (w === 'aside') return 'set aside';
+  if (w === 'yes') return 'your yes';
+  if (w === 'rest') return 'rests';
+  if (still) return 'stopped';
+  const deps = t.reads.filter((r) => st[r] && st[r] !== 'done');
+  if (deps.length) return 'after ' + deps.join(', ');
+  if (S.tasks.some((y) => y.own && st[y.id] === 'work')) return 'is being read';
+  return 'next';
+}
+const SIGN = {
+  wait: () => '<circle cx="18" cy="18" r="13" stroke="#8FA097" stroke-width="3" stroke-dasharray="1 5.800" stroke-linecap="round"/>',
+  work: (c) => '<circle class="f" cx="18" cy="18" r="13" stroke="var(--track)" stroke-width="5"/><g class="turn"><circle cx="18" cy="18" r="13"/><path d="M18 5a13 13 0 0 1 13 13" stroke="' + c + '" stroke-width="5" stroke-linecap="round"/></g>',
+  ask: () => '<circle class="ripple" cx="18" cy="18" r="8" fill="var(--off)"/><circle cx="18" cy="18" r="14" fill="#12332A"/><path d="M14.500 14.800a3.600 3.600 0 1 1 5 3.300c-1 .5-1.500 1-1.500 2.100M18 24.300v.1" stroke="#F4F0E4" stroke-width="2.500" stroke-linecap="round"/>',
+  rest: (c) => '<circle cx="18" cy="18" r="13" stroke="' + c + '" stroke-width="3" stroke-dasharray="1 5.800" stroke-linecap="round"/><path d="M21.500 14.500a5.500 5.500 0 1 0 1.500 7.200 4.500 4.500 0 0 1-1.500-7.200z" fill="' + c + '"/>',
+  done: (c) => '<circle cx="18" cy="18" r="13" stroke="' + c + '" stroke-width="3"/><path d="M12.500 18.300l3.900 3.900 7.200-8.400" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'};
+SIGN.yes = SIGN.aside = SIGN.ask;
+
+// ---------------------------------------------------------------- what you can press
+function replay() {
+  if (V.t === null || V.t >= end()) { V.t = S.t0; V.play = true; } else V.play = !V.play;
+}
+$('up').onclick = $('play').onclick = replay;
+$('down').onclick = () => { V.light = $('app').className === 'night'; };
+$('slide').oninput = (e) => { V.play = false; V.t = +e.target.value >= 1000 ? null : S.t0 + e.target.value / 1000 * (end() - S.t0); };
+$('fast').onclick = () => { if (S.works && V.t !== null) { V.t = null; V.play = false; } else { const i = SPEEDS.indexOf(V.speed); V.speed = SPEEDS[(i + 1) % SPEEDS.length]; } };
+$('tabT').onclick = () => { V.tab = 'T'; }; $('tabA').onclick = () => { V.tab = 'A'; };
+let SPEEDS = [15, 60, 1];
+
+// ---------------------------------------------------------------- the state comes, and the clock runs
+function take(s) {
+  const first = !S || !S.ready;
+  S = s; got = clock();
+  if (!s.ready) { $('name').textContent = s.name; $('say').innerHTML = '<h2>Not started yet.</h2><p>Type: arche-run ' + esc(s.name) + '</p>'; return; }
+  const key = D && D.key;
+  measure();
+  if (D.key !== key) face();
+  if (first) {
+    const nice = [15, 60, 300, 900, 1800, 3600], want = (end() - S.t0) / 45, base = nice.find((x) => x >= want * .7) || 3600;
+    SPEEDS = [base, base * 4, 1]; V.speed = base;
+    if (S.example && !matchMedia('(prefers-reduced-motion: reduce)').matches) { V.t = S.t0; V.play = true; }
+  }
+  set($('name'), 'text', S.name.charAt(0).toUpperCase() + S.name.slice(1).replace(/[-_]/g, ' ')); $('chip').hidden = !S.example;
+  const icon = (d) => '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>';
+  set($('facts'), 'html', (S.power === null ? '' : '<span>' + icon('<path d="M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0zM12 17v5"/>') + (S.power ? 'On power' : 'On battery') + '</span>') +
+    (S.free === null ? '' : '<span>' + icon('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 14h18M16.500 16.500h.01"/>') + S.free + ' GB free</span>') +
+    (S.walls ? '<span>' + icon('<path d="M12 3l8 3v6c0 4.500-3.200 7.700-8 9-4.800-1.300-8-4.500-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/>') + 'Walls tested</span>' : ''));
+}
+let before = null, turned = 0;
+function frame() {
+  const t = clock(), dt = before === null ? 0 : Math.min(.25, t - before);
+  before = t;
+  if (S && S.ready) {
+    if (S.works && V.t === null && t - turned > 5) { turned = t; const k = D.key; measure(); if (D.key !== k) face(); }
+    if (V.play) { V.t += dt * V.speed; if (V.t >= end() + (S.example ? 5 * V.speed : 0)) { if (S.example) V.t = S.t0; else { V.t = null; V.play = false; } } }
+    draw();
+  }
+}
+function run() { frame(); requestAnimationFrame(run); }
+async function ask() {
+  try { const r = await fetch('state.json', {cache: 'no-store'}); if (r.ok) take(await r.json()); } catch (e) { /* the screen's server has ended: the last state stays */ }
+  if (!S || !S.example) setTimeout(ask, 2000);
+}
+if (!window.FILM) { ask(); requestAnimationFrame(run); }
+</script>
+</body>
+</html>

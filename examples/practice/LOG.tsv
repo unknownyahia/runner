@@ -1,0 +1,41 @@
+time	kind	who	words
+2026-12-11T10:00:00Z	wall	claude provider	every act as expected (19 acts)
+2026-12-11T10:00:00Z	wall	codex provider	every act as expected (19 acts)
+2026-12-11T10:00:00Z	start	run	your yes at the start
+2026-12-11T10:00:00Z	check	CHECK1	5 card(s) go to one session of codex
+2026-12-11T10:00:00Z	pick	PICK1	2 card(s) go to one session of claude
+2026-12-11T10:00:00Z	session	CHECK1	session 1 on codex, gpt-6.2-sol high
+2026-12-11T10:00:00Z	session	PICK1	session 1 on claude, claude-opus-5-5 max
+2026-12-11T10:00:36Z	pick	T1	opus high: enough for this card
+2026-12-11T10:00:36Z	pick	T3	opus high: enough for this card
+2026-12-11T10:00:36Z	done	PICK1	done
+2026-12-11T10:00:48Z	done	CHECK1	done
+2026-12-11T10:00:48Z	session	T1	session 1 on claude, claude-opus-5-5 high
+2026-12-11T10:00:48Z	session	T2	session 1 on codex, gpt-6.2-sol high
+2026-12-11T10:00:48Z	session	T5	session 1 on claude, claude-sonnet-5-5 high
+2026-12-11T10:01:02Z	aside	T5	set aside: which color do you like most? To go on: arche-run again T5 "your words"
+2026-12-11T10:02:56Z	wall	claude provider	every act as expected (19 acts)
+2026-12-11T10:02:56Z	wall	codex provider	every act as expected (19 acts)
+2026-12-11T10:02:56Z	session	T1	session 2 on claude, claude-opus-5-5 high, resumed
+2026-12-11T10:02:56Z	session	T2	session 2 on codex, gpt-6.2-sol high
+2026-12-11T10:04:54Z	done	T2	done
+2026-12-11T10:04:54Z	session	T4	session 1 on codex, gpt-6.2-sol high
+2026-12-11T10:05:14Z	back	T4	colors.tsv: the column use is missing in the first row
+2026-12-11T10:05:14Z	session	T4	session 2 on codex, gpt-6.2-sol high
+2026-12-11T10:05:18Z	done	T1	done
+2026-12-11T10:05:18Z	session	T3	session 1 on claude, claude-opus-5-5 high
+2026-12-11T10:05:41Z	joined	T6	joined
+2026-12-11T10:05:46Z	done	T4	done
+2026-12-11T10:05:46Z	waits	T6	waits for your yes (arche-run yes T6): web: yes
+2026-12-11T10:07:16Z	done	T3	done
+2026-12-11T10:07:48Z	yes	T6	your yes
+2026-12-11T10:07:48Z	check	CHECK2	1 card(s) go to one session of codex
+2026-12-11T10:07:48Z	session	CHECK2	session 1 on codex, gpt-6.2-sol high
+2026-12-11T10:08:04Z	done	CHECK2	done
+2026-12-11T10:08:04Z	wall	claude web	every act as expected (19 acts)
+2026-12-11T10:08:04Z	session	T6	session 1 on claude, claude-sonnet-5-5 high
+2026-12-11T10:08:26Z	again	T5	goes on, with your words
+2026-12-11T10:08:26Z	session	T5	session 2 on claude, claude-sonnet-5-5 high, resumed
+2026-12-11T10:08:44Z	done	T5	done
+2026-12-11T10:08:46Z	done	T6	done
+2026-12-11T10:09:30Z	end	run	6 done, 0 set aside (none), 0 not started because of it.

@@ -1,0 +1,35 @@
+# All tests, on a Mac, because the walls are the sandbox of macOS. No agent is called, and no account is used.
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON: /usr/bin/python3   # the one that comes with the Mac's command line tools
+
+jobs:
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: What this Mac has
+        run: sw_vers && uname -m && $PYTHON --version
+      - name: The screen
+        run: $PYTHON -I -B tests/test_screen.py
+      - name: The faults of earlier versions
+        run: $PYTHON -I -B tests/cases.py
+      - name: Random runs
+        run: $PYTHON -I -B tests/random_runs.py 40
+      - name: Whole runs behind real walls
+        run: $PYTHON -I -B tests/test_arche_run.py -v

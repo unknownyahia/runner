@@ -1,0 +1,43 @@
+time	kind	who	words
+2026-12-10T22:00:00Z	wall	claude provider	every act as expected (19 acts)
+2026-12-10T22:00:00Z	wall	claude web	every act as expected (19 acts)
+2026-12-10T22:00:00Z	wall	codex provider	every act as expected (19 acts)
+2026-12-10T22:00:00Z	start	run	your yes at the start
+2026-12-10T22:00:00Z	check	CHECK1	8 card(s) go to one session of codex
+2026-12-10T22:00:00Z	pick	PICK1	4 card(s) go to one session of claude
+2026-12-10T22:00:00Z	session	CHECK1	session 1 on codex, gpt-6.2-sol high
+2026-12-10T22:00:00Z	session	PICK1	session 1 on claude, claude-opus-5-5 max
+2026-12-10T22:02:00Z	pick	T1	opus high: enough for this card
+2026-12-10T22:02:00Z	pick	T3	opus high: enough for this card
+2026-12-10T22:02:00Z	pick	T4	opus xhigh: enough for this card
+2026-12-10T22:02:00Z	pick	T5	sonnet high: enough for this card
+2026-12-10T22:02:00Z	done	PICK1	done
+2026-12-10T22:03:00Z	done	CHECK1	done
+2026-12-10T22:03:00Z	check	CHECK2	1 card(s) go to one session of codex
+2026-12-10T22:03:00Z	session	CHECK2	session 1 on codex, gpt-6.2-sol high
+2026-12-10T22:03:00Z	session	T1	session 1 on claude, claude-opus-5-5 high
+2026-12-10T22:03:00Z	session	T4	session 1 on claude, claude-opus-5-5 xhigh
+2026-12-10T22:05:00Z	done	CHECK2	done
+2026-12-10T22:05:00Z	session	T6	session 1 on codex, gpt-6.2-sol high
+2026-12-10T23:29:00Z	done	T1	done
+2026-12-10T23:29:00Z	session	T5	session 1 on claude, claude-sonnet-5-5 high
+2026-12-10T23:33:00Z	done	T6	done
+2026-12-10T23:33:00Z	session	T2	session 1 on codex, gpt-6.2-sol high
+2026-12-11T00:19:00Z	done	T2	done
+2026-12-11T00:19:00Z	session	T7	session 1 on codex, gpt-6.2-sol high
+2026-12-11T01:07:00Z	held	claude	until Fri 11 Dec 02:40: a usage limit (five_hour)
+2026-12-11T01:56:00Z	done	T7	done
+2026-12-11T02:40:00Z	session	T3	session 1 on claude, claude-opus-5-5 high
+2026-12-11T02:40:02Z	free	claude	the account goes on
+2026-12-11T02:40:02Z	session	T4	session 2 on claude, claude-opus-5-5 xhigh, resumed
+2026-12-11T03:37:00Z	done	T3	done
+2026-12-11T03:37:00Z	session	T5	session 2 on claude, claude-sonnet-5-5 high, resumed
+2026-12-11T04:18:00Z	done	T5	done
+2026-12-11T04:32:02Z	done	T4	done
+2026-12-11T04:32:02Z	session	T8	session 1 on claude, claude-opus-5-5 max
+2026-12-11T06:00:02Z	done	T8	done
+2026-12-11T06:00:02Z	session	T9	session 1 on codex, gpt-6.2-sol max
+2026-12-11T06:31:02Z	back	T9	verdict.tsv: the column why is missing in the first row
+2026-12-11T06:31:02Z	session	T9	session 2 on codex, gpt-6.2-sol max
+2026-12-11T06:37:02Z	done	T9	done
+2026-12-11T06:37:02Z	end	run	9 done, 0 set aside (none), 0 not started because of it.

@@ -1,0 +1,13 @@
+# The closed folders: no task ever gets a file from them, not even from inside a folder that it may read.
+# One rule on each line; capitals and small letters count the same, and so do - and _. Without this file nothing starts.
+#   name: <a whole folder name>
+#   word: <a word that a folder name holds>
+
+name: keys
+name: secrets
+name: .git
+name: .ssh
+name: .env
+
+word: private
+word: password

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="36 36 328 328" role="img" aria-label="A green stopwatch with an orange and a blue ring">
+<rect x="36" y="36" width="328" height="328" rx="76" fill="#12332A"></rect>
+<rect x="184" y="62" width="32" height="20" rx="6" fill="#C3CFC7"></rect><rect x="193" y="80" width="14" height="18" fill="#93A298"></rect>
+<g transform="rotate(45 200 214)"><rect x="194" y="80" width="12" height="16" fill="#93A298"></rect><rect x="182" y="65" width="36" height="21" rx="7" fill="#F08A45"></rect></g>
+<circle cx="200" cy="214" r="120" fill="#AEBBB2"></circle><circle cx="200" cy="214" r="117" fill="#F4F0E4"></circle><circle cx="200" cy="214" r="109" fill="#0C241D"></circle>
+<path d="M200.00 110.00L200.00 119.00M252.00 123.93L247.50 131.73M290.07 162.00L282.27 166.50M304.00 214.00L295.00 214.00M290.07 266.00L282.27 261.50M252.00 304.07L247.50 296.27M200.00 318.00L200.00 309.00M148.00 304.07L152.50 296.27M109.93 266.00L117.73 261.50M96.00 214.00L105.00 214.00M109.93 162.00L117.73 166.50M148.00 123.93L152.50 131.73" stroke="#F4F0E4" stroke-width="4"></path>
+<g fill="none" stroke="#173D32"><circle cx="200" cy="214" r="75" stroke-width="24"></circle><circle cx="200" cy="214" r="46" stroke-width="20"></circle></g>
+<path d="M200.00 139.00A75 75 0 1 1 137.82 255.94" fill="none" stroke="#F08A45" stroke-width="24"></path>
+<path d="M227.04 176.79A46 46 0 1 1 161.86 239.72" fill="none" stroke="#A8D8F7" stroke-width="20"></path>
+<g transform="rotate(236 200 214)"><path d="M200 214V134" stroke="#F4F0E4" stroke-width="7" stroke-linecap="round"></path><path d="M191 138L200 116L209 138Z" fill="#F4F0E4"></path></g>
+<circle cx="200" cy="214" r="21" fill="#F4F0E4"></circle><circle cx="200" cy="214" r="8" fill="#12332A"></circle>
+</svg>

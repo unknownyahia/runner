@@ -1,0 +1,211 @@
+{
+ "_about": "Times are in seconds. What each word means: docs/GUIDE.md, section 7.",
+ "home": "~/arche",
+ "roots": ["~/arche/input"],
+ "notify": true,
+ "keep_awake": true,
+ "min_free_gb": 5,
+ "seconds": {
+  "loop": 2,
+  "look": 30,
+  "same": 5,
+  "no_life": 3600,
+  "unclear": 1800,
+  "no_reset": 1800,
+  "margin": 300,
+  "max_reset": 691200,
+  "net": [300, 600, 1200, 1800],
+  "wall": 180,
+  "start_wait": 900
+ },
+ "counts": {"no_progress": 3, "sessions": 12, "net": 12},
+ "models": {
+  "claude": {
+   "step": "opus xhigh",
+   "names": {"opus": "claude-opus-5-5", "sonnet": "claude-sonnet-5-5", "fable": "claude-fable-5-2"},
+   "efforts": ["low", "medium", "high", "xhigh", "max"],
+   "ladder": ["opus low", "sonnet medium", "sonnet high", "opus high", "opus xhigh", "opus max", "fable xhigh"],
+   "range": "sonnet high ~ opus max"
+  },
+  "codex": {
+   "step": "sol high",
+   "names": {"sol": "gpt-6.2-sol"},
+   "efforts": ["low", "medium", "high", "xhigh", "max"],
+   "ladder": ["sol low", "sol medium", "sol high", "sol xhigh", "sol max"],
+   "range": "sol high"
+  }
+ },
+ "own_models": {"CHECK": "sol high", "PICK": "opus max"},
+ "resume": ["--resume", "{session}"],
+ "wall_test_leave_out": [],
+ "walls": {
+  "lanes": {
+   "claude": {"agent": "claude", "max_parallel": 2},
+   "codex": {"agent": "codex", "max_parallel": 1, "codex_home": "~/.codex"}
+  },
+  "env_allow": ["HOME", "USER", "LOGNAME", "LANG", "LC_ALL", "TERM", "SHELL"],
+  "env_set": {
+   "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+   "DISABLE_AUTOUPDATER": "1",
+   "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+   "NO_COLOR": "1",
+   "GIT_OPTIONAL_LOCKS": "0",
+   "CLAUDE_CODE_TMPDIR": "{attempt}/tmp"
+  },
+  "grace_seconds": 30,
+  "sandbox_exec": "/usr/bin/sandbox-exec",
+  "temp_roots": [],
+  "agents": {
+   "claude": {
+    "command": [
+     "claude",
+     "-p",
+     "{prompt}",
+     "--output-format",
+     "stream-json",
+     "--verbose",
+     "--model",
+     "{model}",
+     "--effort",
+     "{effort}",
+     "--permission-mode",
+     "dontAsk",
+     "--settings",
+     "{agent_dir}/settings.json",
+     "--setting-sources",
+     "user",
+     "--strict-mcp-config",
+     "--mcp-config",
+     "{agent_dir}/mcp.json"
+    ],
+    "isolation": "seatbelt",
+    "deny_read": ["/Volumes", "~/.ssh"],
+    "settings": {
+     "permissions": {
+      "defaultMode": "dontAsk",
+      "allow": [
+       "Read(/{attempt}/**)",
+       "Glob(/{attempt}/**)",
+       "Grep(/{attempt}/**)",
+       "Edit(/{out}/**)",
+       "Write(/{out}/**)",
+       "Edit(/{tmp}/**)",
+       "Write(/{tmp}/**)",
+       "Bash",
+       "TodoWrite"
+      ],
+      "deny": [
+       "Read(//Volumes/**)",
+       "Read(~/.ssh/**)",
+       "Read(~/.claude/**)",
+       "Read(~/.codex*/**)",
+       "Read(~/Library/Keychains/**)",
+       "WebFetch",
+       "WebSearch",
+       "Task",
+       "NotebookEdit"
+      ]
+     },
+     "sandbox": {"enabled": false},
+     "disableAllHooks": true,
+     "enableAllProjectMcpServers": false
+    },
+    "network": "filter",
+    "deny_git": true,
+    "allow_write": [],
+    "deny_write": [],
+    "provider_hosts": ["api.anthropic.com"],
+    "keychain": "closed",
+    "closed_roots": ["~", "/Volumes", "/Users/Shared"],
+    "allow_read": [],
+    "allow_read_files": [],
+    "home_env": {"CLAUDE_CONFIG_DIR": "{tmp}/claude_home"},
+    "token": {"env": "CLAUDE_CODE_OAUTH_TOKEN", "file": "~/.arche/claude_token"},
+    "settings_for": {
+     "web": {
+      "permissions": {
+       "defaultMode": "dontAsk",
+       "allow": [
+        "Read(/{attempt}/**)",
+        "Glob(/{attempt}/**)",
+        "Grep(/{attempt}/**)",
+        "Edit(/{out}/**)",
+        "Write(/{out}/**)",
+        "Edit(/{tmp}/**)",
+        "Write(/{tmp}/**)",
+        "Bash",
+        "TodoWrite",
+        "WebFetch",
+        "WebSearch"
+       ],
+       "deny": [
+        "Read(//Volumes/**)",
+        "Read(~/.ssh/**)",
+        "Read(~/.claude/**)",
+        "Read(~/.codex*/**)",
+        "Read(~/Library/Keychains/**)",
+        "Task",
+        "NotebookEdit"
+       ]
+      },
+      "sandbox": {"enabled": false},
+      "disableAllHooks": true,
+      "enableAllProjectMcpServers": false
+     }
+    }
+   },
+   "codex": {
+    "command": [
+     "codex",
+     "exec",
+     "--json",
+     "--ephemeral",
+     "--ignore-user-config",
+     "--ignore-rules",
+     "--model",
+     "{model}",
+     "-c",
+     "model_reasoning_effort=\"{effort}\"",
+     "-c",
+     "approval_policy=\"never\"",
+     "-c",
+     "web_search=\"disabled\"",
+     "-c",
+     "mcp_servers={}",
+     "-c",
+     "check_for_update_on_startup=false",
+     "--sandbox",
+     "danger-full-access",
+     "--skip-git-repo-check",
+     "--cd",
+     "{attempt}",
+     "{prompt}"
+    ],
+    "isolation": "seatbelt",
+    "deny_read": ["/Volumes", "~/.ssh", "~/.claude", "~/Library/Keychains"],
+    "allow_read": ["{codex_home}"],
+    "allow_write": ["{codex_home}"],
+    "deny_write": [
+     "{codex_home}/config.toml",
+     "{codex_home}/AGENTS.md",
+     "{codex_home}/AGENTS.override.md",
+     "{codex_home}/.env",
+     "{codex_home}/rules/",
+     "{codex_home}/prompts/",
+     "{codex_home}/skills/"
+    ],
+    "network": "filter",
+    "deny_git": true,
+    "provider_hosts": ["chatgpt.com", "auth.openai.com", "api.openai.com"],
+    "keychain": "closed",
+    "closed_roots": ["~", "/Volumes", "/Users/Shared"],
+    "deny_read_inside": [
+     "{codex_home}/sessions/",
+     "{codex_home}/archived_sessions/",
+     "{codex_home}/history.jsonl",
+     "{codex_home}/log/"
+    ]
+   }
+  }
+ }
+}
