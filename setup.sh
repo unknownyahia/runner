@@ -10,7 +10,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 HOME_OF_RUNS=$HOME/arche
 SIGNIN=$HOME/.arche/claude_token
 PYTHON=/usr/bin/python3
-"$PYTHON" -c '' >/dev/null 2>&1 || PYTHON=$(command -v python3)
+"$PYTHON" -B -c '' >/dev/null 2>&1 || PYTHON=$(command -v python3)
 
 say() { echo "$*" | fold -s -w 90 | sed 's/^/   /'; }
 stop() {
@@ -32,7 +32,7 @@ keep() {  # keep <a file> <its place>: only where nothing is yet
 echo
 echo "1 of 5. What this Mac has"
 [ "$(uname)" = Darwin ] || stop "the runner needs macOS: its walls are the sandbox of macOS."
-"$PYTHON" -c 'import sys; sys.exit(sys.version_info < (3, 9))' 2>/dev/null || stop "Python 3.9 or later is missing. This installs it: xcode-select --install"
+"$PYTHON" -B -c 'import sys; sys.exit(sys.version_info < (3, 9))' 2>/dev/null || stop "Python 3.9 or later is missing. This installs it: xcode-select --install"
 for NAME in claude codex; do
     command -v "$NAME" >/dev/null || stop "the program '$NAME' is missing. Install it and sign in to it once: see README.md, 'Try it'."
     say "$NAME: $("$NAME" --version 2>/dev/null | head -1)"
@@ -99,7 +99,7 @@ echo "5 of 5. The Codex account"
 if grep -qF '"codex"' "$HOME_OF_RUNS/ACCOUNTS.json" 2>/dev/null; then
     say "You confirmed it already."
 else
-    WHO=$("$PYTHON" -I -c '
+    WHO=$("$PYTHON" -I -B -c '
 import base64, json, os, sys
 lane = json.load(open(sys.argv[1]))["walls"]["lanes"]["codex"]
 part = json.load(open(os.path.expanduser(lane["codex_home"]) + "/auth.json"))["tokens"]["id_token"].split(".")[1]

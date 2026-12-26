@@ -105,6 +105,7 @@ class T(unittest.TestCase):
                 for part in (LINE[:60], LINE[60:]):  # each once, by the stand-in itself
                     self.assertEqual(out.count(part), 1, "the pasted line is shown")
                 f, runs = h.files(), "arche/%s_practice/TASKS.md" % time.strftime("%Y%m%d")
+                self.assertEqual({x.split("/")[0] for x in f}, {"arche", ".arche", h.rc.name, ".codex", "bin"})
                 for place, origin in (("arche/SETTINGS.json", "SETTINGS.json"), ("arche/CLOSED.txt", "CLOSED.txt"),
                                       ("arche/KINDS/CHECKED.tsv", "KINDS/CHECKED.tsv"),
                                       ("arche/input/README.md", "examples/INPUT.md"),
