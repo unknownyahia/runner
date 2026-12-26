@@ -471,7 +471,7 @@ class Run:
         print("" if first else "Going on with the run %s, without a new yes." % self.rd.name)
         LIB.atomic_write(Path(self.s["home"]) / "LAST_RUN.txt", self.rd.name + "\n", 0o644)
         if self.s.get("keep_awake"):
-            subprocess.Popen(["/usr/bin/caffeinate", "-i", "-w", str(os.getpid())])
+            subprocess.Popen("exec /usr/bin/caffeinate -i -w %d >/dev/null 2>&1" % os.getpid(), shell=True)
         self.rec.save()
         return True
     def start_screen(self):  # tasks, accounts, walls, what is new; your yes covers what it shows
