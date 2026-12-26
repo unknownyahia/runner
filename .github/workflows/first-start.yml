@@ -1,13 +1,13 @@
 # The real Claude Code and the real Codex, as anybody installs them today, behind the walls of a clean Mac. Their
-# sign-ins are made up, so their services refuse them: no account and no limit is used. It runs by hand, and when the
-# check itself changes.
+# sign-ins are made up, so their services refuse them: no account and no limit is used. Then a look for ways out of a
+# wall. It runs by hand, and when the walls or these tests change.
 name: First start
 
 on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [tests/first_start.py, tests/ways_out.py, .github/workflows/first-start.yml]
+    paths: [walls.py, SETTINGS.json, tests/first_start.py, tests/ways_out.py, .github/workflows/first-start.yml]
 
 permissions:
   contents: read

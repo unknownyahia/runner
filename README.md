@@ -115,7 +115,8 @@ The large wheel turns every 2 seconds and drives eight parts:
 ## Worth a look, if you write software
 
 - **No half steps.** The record is written whole or not at all, and only when a step is finished. [One of the tests](tests/random_runs.py) cuts the runner at any line of its program, starts it again, and looks whether a task was lost, was changed after it was done, or began without a yes.
-- **Walls that are tried, not trusted.** Before anything starts, the runner tries up to 18 forbidden things from inside the very sandbox that an agent gets, and one that must work: the agent's own model service. If one comes out differently, that account gets no work. `runner_probes` in [`walls.py`](walls.py).
+- **Walls that are tried, not trusted.** Before anything starts, the runner tries up to 22 forbidden things from inside the very sandbox that an agent gets, and one that must work: the agent's own model service. If one comes out differently, that account gets no work. `runner_probes` in [`walls.py`](walls.py).
+- **Asking is closed too.** A sandbox stops what a program does itself. But a program can also ask the system to open an app or to start a job, and what answers stands outside of the wall. [A test of its own](tests/ways_out.py) tries 19 such ways from inside. On 26 December 2026 it found five of them open. They were closed on the same day.
 - **One door in each wall.** The only way out leads to a small filter on the same Mac. It opens the connection, looks at the name of the host inside, and lets nothing through but the agent's own model service.
 - **A yes counts only for what you have read.** If the task changes while you type, your yes is not used, and you are asked again.
 - **What is left over is found.** Every process of an agent carries a mark. After a crash, the next start finds what the last one left running, and stops it.
@@ -124,7 +125,7 @@ The large wheel turns every 2 seconds and drives eight parts:
 
 ## How it is tested
 
-No test uses an account. GitHub runs them on a Mac after every change. Only the last one is started by hand.
+No test uses an account. GitHub runs the first five on a Mac after every change, and the last two when the walls change.
 
 | Test | What it does |
 | --- | --- |
@@ -133,6 +134,7 @@ No test uses an account. GitHub runs them on a Mac after every change. Only the 
 | [`random_runs.py`](tests/random_runs.py) | random runs: tasks and accounts come and go, sessions fail, the runner is stopped and cut. The test keeps its own book of what was allowed. 400 runs with 3,099 tasks and 2,944 restarts broke none of its nine rules |
 | [`test_screen.py`](tests/test_screen.py) | that the screen shows what is in the record, and that it only shows |
 | [`test_setup.py`](tests/test_setup.py) | types through `setup.sh` as on a new Mac: once, once more, with wrong answers, and where another program has the command `arche-run` already |
+| [`ways_out.py`](tests/ways_out.py) | whether something outside acts for a program inside a wall: launchd, an app, the clipboard, another program, a Terminal window and more. Each way is tried without a wall first, to see that it works at all |
 | [`first_start.py`](tests/first_start.py) | starts the real Claude Code and the real Codex behind the walls of a clean Mac, with a sign-in that is made up. On 26 December 2026, with Claude Code 2.1.358 and Codex 0.180.0, every act of the wall test was right, and both programs reached only their own service. It refused them, and the account waited for its owner |
 
 ## What a real run has shown

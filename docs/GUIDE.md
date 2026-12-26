@@ -167,12 +167,15 @@ Everything else under `walls` says how the two agents are started, and what thei
 
 **Network.** Its only way out is a small filter on your Mac, and the filter lets it reach only its own model service. To be sure of the host, the filter opens the encrypted connection on your Mac. It writes down the time, the host, its decision and the number of bytes (`NET.jsonl` in the logs of the session), and nothing of what was said. A task with `web: yes` may also read public pages. No address in your own network can be reached.
 
-**Tests.** At every start, before you are asked, the runner tries 17 to 19 things from inside such a wall. All but one are forbidden: read your home folder, write into it, read a secret, run `git`, reach another website with and without the filter, open the keychain, and so on. One must work: reach the agent's own model service. If one comes out differently, the account gets no work.
+**Others.** A program can also ask: the system to open an app, launchd to start a job, another program to do something for it. What they do would happen outside of the wall, so all this is closed. Closed are also the clipboard, your screen, your Terminal windows, the environment of your other programs, and every signal to them. Nobody can call in from outside.
+
+**Tests.** At every start, before you are asked, the runner tries 21 to 23 things from inside such a wall. All but one are forbidden: read your home folder, write into it, read a secret, run `git`, reach another website with and without the filter, open the keychain, open an app, read the clipboard, and so on. One must work: reach the agent's own model service. If one comes out differently, the account gets no work.
 
 What you should know all the same:
 
 - Your tasks and the copies of their inputs go to Anthropic and to OpenAI, as with any use of Claude Code and Codex. The runner sends nothing to anybody else.
 - An agent can read the system and its own program. Codex also reads and writes in `~/.codex`, because its sign-in is there. Its settings, its rules and its old sessions stay closed.
+- Writing and the network are closed as a whole, and only a few places are open. The rest is a list of what is closed. A way that nobody has put on this list is open. [`tests/ways_out.py`](../tests/ways_out.py) tries 19 ways, and it is the place for a new question.
 - `sandbox-exec` is part of macOS, but Apple calls it deprecated. It may go away one day.
 - A filter for the web cannot know what a public page says. A page may try to give the agent orders. The agent is told that whatever it reads is data, and a task with the web never gets your private inputs.
 - **Money.** The runner uses your plans and never an API key. When Claude Code reports that extra usage is on, the account stops until you have turned it off. For Codex, the runner cannot see it: if your ChatGPT account has credits, [Codex may use them](https://learn.chatgpt.com/docs/pricing) when its limit is reached.
