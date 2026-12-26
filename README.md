@@ -135,10 +135,21 @@ No test uses an account. GitHub runs them on a Mac after every change. Only the 
 | [`test_setup.py`](tests/test_setup.py) | types through `setup.sh` as on a new Mac: once, once more, and with wrong answers |
 | [`first_start.py`](tests/first_start.py) | starts the real Claude Code and the real Codex behind the walls of a clean Mac, with a sign-in that is made up. On 26 December 2026, with Claude Code 2.1.358 and Codex 0.180.0, every act of the wall test was right, and both programs reached only their own service. It refused them, and the account waited for its owner |
 
+## What a real run has shown
+
+This edition is cut from the runner that I use for my own work, on one Mac. That one has worked with real agents since 24 December 2026. On its first day it saw a stop, a question and a false "done". A day later, its longest run so far began:
+
+| My own work, begun on 25 December 2026 | After 18 hours |
+| --- | --- |
+| Tasks done | 32 of 36. The run was not over yet |
+| Tasks that joined while it worked | 23 |
+| Times that Codex reached its limit | 4. Its tasks waited, and went on by themselves. One of them needed ten sessions |
+| Checks of one AI's work by the other | 11, and each one found something |
+
 ## What nobody has tried yet
 
-- **This edition with real accounts.** It is cut from the runner that I use for my own work, on one Mac. That one worked with real agents on 24 December 2026, and saw a stop, a question and a false "done". With this edition, both programs have started behind the walls, but only up to their sign-in. No account has worked with it yet.
-- **A real usage limit, a real network cut, and a run of several days.** The tests act them out.
+- **This edition with real accounts.** Both programs have started behind its walls, but only up to their sign-in.
+- **A usage limit of Claude, a network cut, and a run of several days.** The tests act them out.
 
 And three things that you should know before you use it. Your tasks and the copies of their inputs go to Anthropic and OpenAI, as with any use of Claude Code and Codex. The sandbox of macOS is a tool that Apple calls deprecated. And your plans are for your own work: [the guide](docs/GUIDE.md#8-the-walls-and-what-they-do-not-do) says what the walls do not do, and what to know about money and sign-ins.
 
