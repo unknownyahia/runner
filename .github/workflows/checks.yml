@@ -19,7 +19,7 @@ env:
 
 jobs:
   mac:
-    runs-on: macos-latest
+    runs-on: macos-26-intel   # GitHub has too few of the newer Macs at the moment: jobs for macos-latest got none
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
