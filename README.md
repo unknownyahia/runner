@@ -142,6 +142,7 @@ This edition is cut from the runner that I use for my own work, on one Mac. That
 | My own work, begun on 25 December 2026 | After 18 hours |
 | --- | --- |
 | Tasks done | 32 of 36. The run was not over yet |
+| Tasks that said "done" too early | None |
 | Tasks that joined while it worked | 23 |
 | Times that Codex reached its limit | 4. Its tasks waited, and went on by themselves. One of them needed ten sessions |
 | Checks of one AI's work by the other | 11, and each one found something |
