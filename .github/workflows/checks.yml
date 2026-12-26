@@ -26,6 +26,7 @@ jobs:
       fail-fast: false        # each part says what it found, also when another one has failed
       matrix:
         include:
+          - {what: The setup, test: tests/test_setup.py -v}
           - {what: The screen, test: tests/test_screen.py}
           - {what: The faults of earlier versions, test: tests/cases.py}
           - {what: Random runs, test: tests/random_runs.py 40}

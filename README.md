@@ -132,6 +132,7 @@ No test calls a real agent or uses an account. For every change, GitHub runs the
 | [`cases.py`](tests/cases.py) | the 71 faults of earlier versions |
 | [`random_runs.py`](tests/random_runs.py) | random runs: tasks and accounts come and go, sessions fail, the runner is stopped and cut. The test keeps its own book of what was allowed. 400 runs with 3,099 tasks and 2,944 restarts broke none of its nine rules |
 | [`test_screen.py`](tests/test_screen.py) | that the screen shows what is in the record, and that it only shows |
+| [`test_setup.py`](tests/test_setup.py) | types through `setup.sh` as on a new Mac: once, once more, and with wrong answers |
 
 ## What nobody has tried yet
 
