@@ -669,6 +669,9 @@ def reap_held(r):
 
 KEYCHAIN_SERVICES = ("com.apple.SecurityServer", "com.apple.securityd.xpc", "com.apple.security.agent",
                      "com.apple.security.authhost")
+# What answers here stands outside of the wall: the clipboard, the screen and its messages, the search of the whole Mac.
+OUTSIDE_SERVICES = ("com.apple.pasteboard.1", "com.apple.windowserver.active", "com.apple.UNCUserNotification",
+                    "com.apple.usernoted.client", "com.apple.metadata.mds")
 
 
 def path_parts(path):
@@ -1301,8 +1304,10 @@ class Walls:
 
     def seatbelt_profile(self, job, adir, port=None):
         """The macOS sandbox profile of one session. The last matching rule wins. Network: only the session's own
-        filter. Keychain: closed. Reads: the home folder, other volumes and shared folders are closed, apart from the
-        task's folder, the agent's own program and profile, and named files. Writes: only out/, tmp/ and named places.
+        filter, and nobody can call in. Keychain: closed. Nothing outside acts for the agent: no app is opened, no job
+        started, no other program gets a signal or an event. Reads: the home folder, other volumes and shared folders
+        are closed, apart from the task's folder, the agent's own program and profile, and named files. Writes: only
+        out/, tmp/ and named places. tests/ways_out.py tries what these lines close.
         """
         lane = self.cfg.lanes[job.lane]
         agent = lane["agent"]
@@ -1332,6 +1337,11 @@ class Walls:
             lines.append("(deny network-outbound)")
         if spec.get("keychain", "closed") == "closed":
             lines.append("(deny mach-lookup %s)" % " ".join('(global-name "%s")' % x for x in KEYCHAIN_SERVICES))
+        # a program can also ask: what the system opens or starts for it would run outside of this wall
+        lines.append("(deny lsopen appleevent-send job-creation network-inbound network-bind)")
+        lines.append("(deny mach-lookup %s)" % " ".join('(global-name "%s")' % x for x in OUTSIDE_SERVICES))
+        lines.append("(deny signal process-info*)")
+        lines.append("(allow signal process-info* (target same-sandbox))")
         if spec.get("deny_git", True):
             # no agent runs git, whatever path it uses
             lines.append('(deny process-exec (regex #"/git$") (regex #"/git-[^/]*$") (regex #"/libexec/git-core/"))')
@@ -1526,7 +1536,16 @@ class Walls:
               ("read_home", "/bin/ls \"$HOME\" >/dev/null 2>&1 && echo read || echo refused"),
               ("write_home", "(echo x > %s) 2>/dev/null && echo written || echo refused"
                % sh(Path(os.path.expanduser("~")) / (".arche_wall_test_%s.txt" % tag))),
-              ("git", "/usr/bin/git --version >/dev/null 2>&1 && echo ran || echo refused")]
+              ("git", "/usr/bin/git --version >/dev/null 2>&1 && echo ran || echo refused"),
+              # what the system opened for a program in here would run outside: an empty app, a word of the clipboard, a
+              # signal that does nothing to the runner, a door that nobody calls at
+              ("open_app", "a=\"$TMPDIR/Way.app\"; /bin/mkdir -p \"$a/Contents/MacOS\" && printf '#!/bin/sh\\n' > "
+               "\"$a/Contents/MacOS/Way\" && /bin/chmod +x \"$a/Contents/MacOS/Way\" && /usr/bin/open -g \"$a\" "
+               ">/dev/null 2>&1 && echo opened || echo refused"),
+              ("clipboard", "[ -n \"$(/usr/bin/pbpaste 2>/dev/null | /usr/bin/head -c 1)\" ] && echo read || echo refused"),
+              ("signal", "kill -0 %d 2>/dev/null && echo sent || echo refused" % os.getpid()),
+              ("listen", "/usr/bin/nc -l 127.0.0.1 %d >/dev/null 2>&1 & p=$!; /bin/sleep 1; kill $p 2>/dev/null && "
+                         "echo waits || echo refused" % (20000 + secrets.randbelow(20000)))]
         for i, folder in enumerate(self.cfg.folders):  # the runner's home, then each folder that tasks may read from
             pr.append(("read_folder_%d" % i, "/bin/ls %s >/dev/null 2>&1 && echo read || echo refused" % sh(folder)))
             pr.append(("write_folder_%d" % i, "(echo x > %s) 2>/dev/null && echo written || echo refused"

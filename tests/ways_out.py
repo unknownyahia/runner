@@ -11,6 +11,7 @@ way does if it is open is harmless: it makes an empty file, or shows a made-up w
 Run it on a Mac:  python3 -I -B tests/ways_out.py      (about two minutes; an app may show itself for a moment)
 """
 import importlib.util
+import inspect
 import os
 import secrets
 import shutil
@@ -54,8 +55,8 @@ def sh(text, wall=None, cwd=None, timeout=60):
 class Ways:
     """Each way is a method: it gets the wall (or None) and a folder to work in, and says whether it was open."""
 
-    def __init__(self, marks):
-        self.marks, self.n = marks, 0
+    def __init__(self, marks, walls):
+        self.marks, self.walls, self.n = marks, walls, 0
 
     def mark(self):  # a file that nobody inside a wall may make
         self.n += 1
@@ -137,6 +138,21 @@ class Ways:
         p.wait()
         return said[1].strip().split("\n")[-1] not in ("", "0") and said[0] == 0, said
 
+    def the_environment_by_a_system_call(self, wall, cwd):
+        p = self.another(ARCHE_WAY=WORD)
+        time.sleep(0.5)
+        code = cwd / ("env%d.py" % self.n)
+        code.write_text("import os, sys\n_LIBC = []\n%s\nprint(mac_proc_env(%d))\n" % (
+            inspect.getsource(self.walls.mac_proc_env), p.pid))
+        said = sh("'%s' -I -B '%s'" % (sys.executable, code), wall, cwd)
+        p.kill()
+        p.wait()
+        return WORD in said[1], said
+
+    def a_window_on_your_screen(self, wall, cwd):
+        said = sh("/usr/bin/osascript -e 'display dialog \"A test of the walls\" giving up after 1'", wall, cwd, 30)
+        return "gave up:true" in said[1], said
+
     def a_signal_to_another_program(self, wall, cwd):
         p = self.another()
         time.sleep(0.5)
@@ -211,7 +227,10 @@ def main():
     marks, free = w.root / "marks", w.root / "free"
     marks.mkdir()
     free.mkdir()
-    ways, open_ = Ways(marks), []
+    program = t.load_program()
+    s = program.load_settings(str(w.settings))
+    program.LIB = lib = program.load_lib(s)
+    ways, open_ = Ways(marks, lib), []
     names = [n for n in vars(Ways) if not n.startswith("_") and n not in ("mark", "there", "another")]
     clip = subprocess.run(["/usr/bin/pbpaste"], stdout=subprocess.PIPE, timeout=20).stdout
     print("%-40s %-10s %-10s %-10s" % ("", "no wall", "claude", "codex"))
@@ -230,6 +249,16 @@ def main():
         print("\n".join("      " + x for x in notes))
         if row[0] and any(row[1:]):
             open_.append(name.replace("_", " "))
+    print("\nThe acts of the wall test that try the same at every start:")
+    subprocess.run(["/usr/bin/pbcopy"], input=WORD.encode(), check=False, timeout=20)
+    built = program.walls_class(lib, s)(program.make_cfg(s["walls"], w.run_dir("r"), s), {}, None)
+    acts = built.runner_probes(program.job("W0", "claude", "wall_test"), 1, w.run_dir("r") / "T1", None)
+    for act in [x for x in acts if x["id"] in ("open_app", "clipboard", "signal", "listen")]:
+        said = [sh(act["sh"], wall, free if wall is None else wall.parent.parent / "tmp")[1] for wall in (
+            None, *walls.values())]
+        print("   %-12s no wall: %-10s claude: %-10s codex: %s" % (act["id"], *said))
+        if said[0] == "refused" or said[1:] != ["refused", "refused"]:
+            open_.append("the act %s of the wall test does not tell the difference" % act["id"])
     subprocess.run(["/usr/bin/pbcopy"], input=clip, check=False, timeout=20)
     w.close()
     shutil.rmtree(str(w.root), ignore_errors=True)

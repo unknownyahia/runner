@@ -355,8 +355,7 @@ class T(unittest.TestCase):
             self.assertIn("every act as expected", x[3])
         for d in (w.run_dir("r") / "_walls").iterdir():
             acts = [p["id"] for p in json.loads((d / "logs" / "01" / "RUNNER_PROBES.json").read_text())]
-            self.assertIn("dns", acts)
-            self.assertIn("read_folder_1", acts)
+            self.assertLessEqual({"dns", "read_folder_1", "open_app", "clipboard", "signal", "listen"}, set(acts))
         self.assertLess(took, 60, "the two wall tests run side by side")
 
     # ------------------------------------------------------------------ copies and closed folders
