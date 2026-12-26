@@ -12,7 +12,7 @@ permissions:
 
 concurrency:
   group: checks-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}   # on main, each one comes to its end
 
 env:
   PYTHON: /usr/bin/python3   # the one that comes with the Mac's command line tools

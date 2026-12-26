@@ -1,0 +1,28 @@
+# The real Claude Code and the real Codex, as anybody installs them today, behind the walls of a clean Mac. Their
+# sign-ins are made up, so their services refuse them: no account and no limit is used. It runs by hand, and when the
+# check itself changes.
+name: First start
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [tests/first_start.py, .github/workflows/first-start.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  mac:
+    name: The real programs, without an account
+    runs-on: macos-26-intel
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Claude Code and Codex
+        run: |
+          curl -fsSL https://claude.ai/install.sh | bash
+          npm install -g @openai/codex
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Their first start
+        run: /usr/bin/python3 -I -B tests/first_start.py
