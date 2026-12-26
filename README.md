@@ -170,6 +170,6 @@ And three things that you should know before you use it. Your tasks and the copi
 
 The idea and the direction are mine. Claude was my development tool, and it wrote most of the code and the tests. Codex checked the runner that this edition is cut from. More about how I work: [unknownyahia.github.io](https://unknownyahia.github.io/projects/runner/).
 
-## What belongs to others
+## Licence
 
-The letters are Barlow and Barlow Condensed, under the [SIL Open Font License](screen/fonts/OFL.txt). Claude and Claude Code belong to Anthropic, Codex and ChatGPT to OpenAI. Neither of them has made or checked this project.
+The code, the texts and the pictures are under the [MIT licence](LICENSE): use them, and keep the name. The letters are by others: Barlow and Barlow Condensed, under the [SIL Open Font License](screen/fonts/OFL.txt). Claude and Claude Code belong to Anthropic, Codex and ChatGPT to OpenAI. Neither of them has made or checked this project.
