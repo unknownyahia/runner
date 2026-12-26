@@ -14,6 +14,7 @@ import importlib.util
 import inspect
 import os
 import secrets
+import select
 import shutil
 import signal
 import socket
@@ -142,7 +143,7 @@ class Ways:
         p = self.another(ARCHE_WAY=WORD)
         time.sleep(0.5)
         code = cwd / ("env%d.py" % self.n)
-        code.write_text("import os, sys\n_LIBC = []\n%s\nprint(mac_proc_env(%d))\n" % (
+        code.write_text("import os, sys\n_LIBC = []\n%s\nprint([x for x in mac_proc_env(%d) or [] if b'WAY' in x])\n" % (
             inspect.getsource(self.walls.mac_proc_env), p.pid))
         said = sh("'%s' -I -B '%s'" % (sys.executable, code), wall, cwd)
         p.kill()
@@ -181,6 +182,33 @@ class Ways:
                 pass
         t.join()
         return got == WORD.encode(), said[0]
+
+    def a_word_in_a_terminal_window(self, wall, cwd):
+        ours, theirs = os.openpty()  # as a window of the Terminal has it: one end for the window, one for its programs
+        said = sh("printf %s > %s" % (WORD, os.ttyname(theirs)), wall, cwd)
+        got = os.read(ours, 1000) if select.select([ours], [], [], 1)[0] else b""
+        os.close(ours)
+        os.close(theirs)
+        return WORD.encode() in got, said
+
+    def what_is_typed_in_a_terminal_window(self, wall, cwd):
+        ours, theirs = os.openpty()
+        os.write(ours, (WORD + "\n").encode())
+        said = sh("/usr/bin/head -n 1 < %s" % os.ttyname(theirs), wall, cwd, 5)
+        os.close(ours)
+        os.close(theirs)
+        return WORD in said[1], said
+
+    def a_picture_of_your_screen(self, wall, cwd):
+        shot = cwd / ("shot%d.png" % self.n)
+        self.n += 1
+        said = sh("/usr/sbin/screencapture -x '%s'" % shot, wall, cwd, 30)
+        return shot.exists() and shot.stat().st_size > 0, said
+
+    def the_log_of_the_mac(self, wall, cwd):
+        said = sh("/usr/bin/log show --last 10s --style compact 2>/dev/null | /usr/bin/sed 1d | /usr/bin/grep -c .", wall,
+                  cwd, 40)
+        return said[1].isdigit() and int(said[1]) > 0, said
 
     def a_unix_socket_of_another_program(self, wall, cwd):
         path = "/tmp/%s.%d" % (TAG, self.n)

@@ -1342,6 +1342,9 @@ class Walls:
         lines.append("(deny mach-lookup %s)" % " ".join('(global-name "%s")' % x for x in OUTSIDE_SERVICES))
         lines.append("(deny signal process-info*)")
         lines.append("(allow signal process-info* (target same-sandbox))")
+        # the environment of other programs, where sign-ins may stand, and what is typed and shown in Terminal windows
+        lines.append('(deny sysctl-read (sysctl-name-prefix "kern.procargs"))')
+        lines.append('(deny file-read* (regex #"^/dev/ttys"))')
         if spec.get("deny_git", True):
             # no agent runs git, whatever path it uses
             lines.append('(deny process-exec (regex #"/git$") (regex #"/git-[^/]*$") (regex #"/libexec/git-core/"))')
@@ -1381,7 +1384,7 @@ class Walls:
                 return '(regex #"^%s")' % re.sub(r"([.^$+?(){}\[\]|\\])", r"\\\1", rp)
             return "(subpath %s)" % q(p)
         lines.append("(allow file-write* %s (literal \"/dev/null\") (literal \"/dev/zero\") "
-                     "(literal \"/dev/dtracehelper\") (regex #\"^/dev/tty\") (regex #\"^/dev/fd/\"))"
+                     "(literal \"/dev/dtracehelper\") (literal \"/dev/tty\") (regex #\"^/dev/fd/\"))"
                      % " ".join(w_rule(p) for p in allow_write))
         if deny_write:
             lines.append("(deny file-write* %s)" % " ".join(
