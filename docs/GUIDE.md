@@ -167,7 +167,7 @@ Everything else under `walls` says how the two agents are started, and what thei
 
 **Network.** Its only way out is a small filter on your Mac, and the filter lets it reach only its own model service. To be sure of the host, the filter opens the encrypted connection on your Mac. It writes down the time, the host, its decision and the number of bytes (`NET.jsonl` in the logs of the session), and nothing of what was said. A task with `web: yes` may also read public pages. No address in your own network can be reached.
 
-**Tests.** At every start, before you are asked, the runner tries 17 to 19 forbidden things from inside such a wall: read your home folder, write into it, read a secret, run `git`, reach another website with and without the filter, open the keychain, and so on. If one of them works, the account gets no work.
+**Tests.** At every start, before you are asked, the runner tries 17 to 19 things from inside such a wall. All but one are forbidden: read your home folder, write into it, read a secret, run `git`, reach another website with and without the filter, open the keychain, and so on. One must work: reach the agent's own model service. If one comes out differently, the account gets no work.
 
 What you should know all the same:
 

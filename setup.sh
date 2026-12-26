@@ -11,6 +11,8 @@ HOME_OF_RUNS=$HOME/arche
 SIGNIN=$HOME/.arche/claude_token
 PYTHON=/usr/bin/python3
 "$PYTHON" -B -c '' >/dev/null 2>&1 || PYTHON=$(command -v python3)
+case ${SHELL:-} in */bash) RC=$HOME/.bash_profile ;; *) RC=$HOME/.zshrc ;; esac
+ALIAS="alias arche-run='$PYTHON -I -B \"$HERE/arche_run.py\"'"
 
 say() { echo "$*" | fold -s -w 90 | sed 's/^/   /'; }
 stop() {
@@ -37,6 +39,8 @@ for NAME in claude codex; do
     command -v "$NAME" >/dev/null || stop "the program '$NAME' is missing. Install it and sign in to it once: see README.md, 'Try it'."
     say "$NAME: $("$NAME" --version 2>/dev/null | head -1)"
 done
+TAKEN=$(grep -nE '^[[:space:]]*alias[[:space:]]+arche-run=' "$RC" 2>/dev/null | grep -vF "$ALIAS" | tail -1)
+[ -z "$TAKEN" ] || stop "the command arche-run is taken: line ${TAKEN%%:*} of $RC gives it to another program, or to another copy of this one. If you no longer need that, take the line out."
 
 echo
 echo "2 of 5. The folder for your runs"
@@ -50,8 +54,6 @@ say "Your runs, the settings and a practice run are in ~/arche. Tasks may read o
 
 echo
 echo "3 of 5. The short command"
-case ${SHELL:-} in */bash) RC=$HOME/.bash_profile ;; *) RC=$HOME/.zshrc ;; esac
-ALIAS="alias arche-run='$PYTHON -I -B \"$HERE/arche_run.py\"'"
 if ! grep -qxF "$ALIAS" "$RC" 2>/dev/null; then
     printf '\n# the runner: one file of tasks, one command\n%s\n' "$ALIAS" >> "$RC" || stop "$RC could not be changed."
 fi

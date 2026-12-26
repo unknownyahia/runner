@@ -164,6 +164,17 @@ class T(unittest.TestCase):
         heading = out.split("see README.md, '")[1].split("'")[0]
         self.assertIn("\n## %s\n" % heading, (PKG / "README.md").read_text(encoding="utf-8"))
 
+    def test_5_the_command_of_another_program_stays(self):
+        h = self.home()
+        h.rc.write_text("# mine\n# alias arche-run=an-old-one\nalias arche-run='python3 /another/program.py'\n")
+        before = h.files()
+        code, out = h.setup()
+        self.assertEqual(code, 1, out)
+        self.assertIn("the command arche-run is taken: line 3 of ", out)
+        self.assertEqual(h.files(), before)
+        h.rc.write_text("# mine\n# alias arche-run=an-old-one\n")  # a remark does not count
+        self.assertEqual(h.setup(BEGIN, CUT, YES)[0], 0)
+
 
 if __name__ == "__main__":
     unittest.main()
