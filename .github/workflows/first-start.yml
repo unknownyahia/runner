@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [tests/first_start.py, .github/workflows/first-start.yml]
+    paths: [tests/first_start.py, tests/ways_out.py, .github/workflows/first-start.yml]
 
 permissions:
   contents: read
@@ -26,3 +26,6 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: Their first start
         run: /usr/bin/python3 -I -B tests/first_start.py
+      - name: The ways out of a wall
+        if: always()
+        run: /usr/bin/python3 -I -B tests/ways_out.py
