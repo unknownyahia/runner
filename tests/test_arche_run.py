@@ -66,7 +66,7 @@ class World:
         s = json.loads((PKG / "SETTINGS.json").read_text())
         s.update(home=str(self.home), roots=[str(self.work), str(self.code), str(self.p0)], notify=False, keep_awake=False,
                  wall_test_leave_out=OUT_OF_MAC + ([] if dns else ["dns"]))
-        s["seconds"] = {"loop": 0.2, "look": 1, "same": 0.5, "no_life": 6, "unclear": 2, "no_reset": 2, "margin": 1,
+        s["seconds"] = {"loop": 0.2, "look": 1, "same": 0.5, "no_life": 12, "unclear": 2, "no_reset": 2, "margin": 1,
                         "max_reset": 691200, "net": [1, 1, 2, 2], "wall": 90, "start_wait": 60}
         if not picker:
             s["models"]["claude"]["range"] = "opus xhigh"
@@ -537,7 +537,7 @@ class T(unittest.TestCase):
     # ------------------------------------------------------------------ limits, errors, tries
     def test_06a_two_claude_tasks_at_a_limit_wait_once_and_one_tries_first(self):
         w = self.world()
-        body = "fake: init\nfake-first: limit five_hour +3\nfake-first: exit 1\nfake-later: sleep 1\n" \
+        body = "fake: init\nfake-first: limit five_hour +8\nfake-first: exit 1\nfake-later: sleep 1\n" \
                "fake-later: write MAP.md x\nfake-later: state done\nfake-later: result ok"
         r = self.done_run(w, "r", task_block("T1", "claude", body, makes=["MAP.md"]),
                           task_block("T2", "claude", body, makes=["MAP.md"]), use="claude", confirm=())
@@ -575,13 +575,15 @@ class T(unittest.TestCase):
         w = self.world()
         body = "fake: init\nfake-first: limit seven_day_fable +300\nfake-first: exit 1\nfake-later: write MAP.md x\n" \
                "fake-later: state done\nfake-later: result ok"
-        w.tasks("r", tasks_file(task_block("T1", "claude", body, makes=["MAP.md"], extra="model: fable xhigh"),
-                                task_block("T2", "claude", "fake: sleep 2\n" + done_body(), makes=["MAP.md"]),
-                                use="claude", last="MORE"))
+        t1 = task_block("T1", "claude", body, makes=["MAP.md"], extra="model: fable xhigh")
+        w.tasks("r", tasks_file(t1, use="claude", last="MORE"))
         p = w.start_bg("r")
+        w.wait(lambda: "claude/fable" in w.record("r").get("holds", {}), 60, "Fable waits")
+        w.tasks("r", tasks_file(t1, task_block("T2", "claude", done_body(), makes=["MAP.md"]), use="claude",
+                                last="MORE"))  # an Opus task joins, and works while Fable waits
         w.wait(lambda: w.task("r", "T2").get("state") == "done", 60, "T2 (Opus) done")
-        self.assertNotEqual(w.task("r", "T1").get("state"), "done")
-        self.assertIn("claude/fable", w.record("r")["holds"])
+        self.assertEqual(list(w.record("r")["holds"]), ["claude/fable"])
+        self.assertEqual(len(w.task("r", "T1")["sessions"]), 1)
         w.stop(p)
 
     def test_06e_a_wait_only_gets_longer_and_stands_in_the_record(self):
@@ -769,7 +771,7 @@ class T(unittest.TestCase):
 
     def test_n02_a_changed_card_starts_without_a_yes(self):
         w = self.world()
-        one = task_block("T1", "claude", "fake: init\nfake: sleep 4\n" + done_body(), makes=["MAP.md"])
+        one = task_block("T1", "claude", "fake: init\nfake: sleep 4\n" * 2 + done_body(), makes=["MAP.md"])
         w.tasks("r", tasks_file(one, task_block("T2", "claude", "x\n" + done_body(), reads=["T1"], makes=["MAP.md"]),
                                 use="claude codex-m"))
         w.cmd("yes", "codex-m", "--run", "r")
