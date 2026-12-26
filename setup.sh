@@ -34,7 +34,7 @@ echo "1 of 5. What this Mac has"
 [ "$(uname)" = Darwin ] || stop "the runner needs macOS: its walls are the sandbox of macOS."
 "$PYTHON" -c 'import sys; sys.exit(sys.version_info < (3, 9))' 2>/dev/null || stop "Python 3.9 or later is missing. This installs it: xcode-select --install"
 for NAME in claude codex; do
-    command -v "$NAME" >/dev/null || stop "the program '$NAME' is missing. Install it and sign in to it once: see README.md, 'What you need'."
+    command -v "$NAME" >/dev/null || stop "the program '$NAME' is missing. Install it and sign in to it once: see README.md, 'Try it'."
     say "$NAME: $("$NAME" --version 2>/dev/null | head -1)"
 done
 

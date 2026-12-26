@@ -19,17 +19,20 @@ env:
 
 jobs:
   mac:
+    name: ${{ matrix.what }}
     runs-on: macos-26-intel   # GitHub has too few of the newer Macs at the moment: jobs for macos-latest got none
     timeout-minutes: 30
+    strategy:
+      fail-fast: false        # each part says what it found, also when another one has failed
+      matrix:
+        include:
+          - {what: The screen, test: tests/test_screen.py}
+          - {what: The faults of earlier versions, test: tests/cases.py}
+          - {what: Random runs, test: tests/random_runs.py 40}
+          - {what: Whole runs behind real walls, test: tests/test_arche_run.py -v}
     steps:
       - uses: actions/checkout@v7
       - name: What this Mac has
         run: sw_vers && uname -m && $PYTHON --version
-      - name: The screen
-        run: $PYTHON -I -B tests/test_screen.py
-      - name: The faults of earlier versions
-        run: $PYTHON -I -B tests/cases.py
-      - name: Random runs
-        run: $PYTHON -I -B tests/random_runs.py 40
-      - name: Whole runs behind real walls
-        run: $PYTHON -I -B tests/test_arche_run.py -v
+      - name: ${{ matrix.what }}
+        run: $PYTHON -I -B ${{ matrix.test }}

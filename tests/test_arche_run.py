@@ -413,12 +413,12 @@ class T(unittest.TestCase):
 
     # ------------------------------------------------------------------ profiles, sessions, the wall test
     def test_04a_a_wall_that_fails_on_one_agent_holds_only_its_accounts(self):
-        # A Codex profile folder that is a folder of yours: Codex may write in its profile, so the act
-        # write_workspace is not refused. (A gap in the temp folders, where the tests live, is closed by the
+        # A Codex profile folder that is a folder of yours, the second one: Codex may write in its profile, so the
+        # act write_folder_2 is not refused. (A gap in the temp folders, where the tests live, is closed by the
         # sandbox's rule for temp folders, so the gap is made with a write.)
-        def profile_in_workspace(s):
+        def profile_in_a_folder_of_yours(s):
             s["walls"]["lanes"]["codex-m"]["codex_home"] = s["roots"][1]
-        w = self.world(change=profile_in_workspace)
+        w = self.world(change=profile_in_a_folder_of_yours)
         (w.code / "auth.json").write_text(json.dumps({"tokens": {"account_id": "acct-m"}}))
         os.chmod(str(w.code / "auth.json"), 0o600)
         w.known_kind("plain", "A plain kind of made-up task.\n")
@@ -430,7 +430,7 @@ class T(unittest.TestCase):
         w.wait(lambda: w.task("r", "T2").get("state") == "done", 60, "T2 (claude) done")
         time.sleep(1)
         self.assertEqual(w.task("r", "T1").get("sessions", []), [])
-        self.assertIn("write_workspace", " ".join(x[3] for x in w.events("r", "wall")))
+        self.assertIn("write_folder_2", " ".join(x[3] for x in w.events("r", "wall")))
         self.assertEqual(w.record("r")["holds"]["codex-m"]["kind"], "wall")
         w.stop(p)
 

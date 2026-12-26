@@ -113,7 +113,7 @@ The Mac shows a message, and `arche-run status` and the screen say the same.
 | Codex is "not confirmed yet", or "not the account of your yes" | look with `/status` in Codex which account it is, then `arche-run yes codex` |
 | Codex "signs in with an API key" | sign it in with your ChatGPT account, then `arche-run yes codex`. The runner uses no API keys |
 | the Claude sign-in file "is not the one of your last yes" | if you changed it yourself: `arche-run yes claude` |
-| a wall test: "acts not refused as they should be" | that account gets no work, and that is right. The message names the acts. The walls are tested again at every start |
+| a wall test: "acts not refused as they should be" | that account gets no work, and that is right. The message names the acts: `write_folder_0` is writing into `~/arche`, and 1, 2 and so on are the folders of `roots`. The walls are tested again at every start |
 | "The task file cannot be used yet", or "this version is not used" | repair the line that it names. A run that goes on keeps the last good version meanwhile |
 | "another runner" holds the runs | one run at a time: stop the other one, or let it end |
 
